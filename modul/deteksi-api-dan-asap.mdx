@@ -1,0 +1,63 @@
+---
+title: "Deteksi Api & Asap"
+description: "Deteksi kemunculan api dan asap di zona pantauan dengan konfirmasi durasi untuk menyaring kilatan atau lampu hazard berkedip."
+keywords: ["deteksi api", "deteksi asap", "fire", "smoke", "kebakaran", "zona", "lampu hazard"]
+---
+
+Modul **Deteksi Api & Asap** memantau kemunculan api dan asap di dalam satu atau beberapa area yang Anda tentukan di video. Modul menunggu deteksi bertahan secara konsisten sebelum mencatat kejadian, sehingga kilatan singkat maupun cahaya berkedip seperti lampu hazard kendaraan tidak memicu alarm palsu.
+
+**Cocok untuk:**
+
+- Gudang bahan baku, kardus, atau cairan mudah terbakar
+- Ruang panel listrik, ruang server, atau area genset
+- Area produksi bersuhu tinggi dan dapur komersial
+- Area bongkar muat atau parkir kendaraan berat yang sering dilalui lampu hazard
+
+## Cara kerja
+
+1. Anda menggambar satu atau lebih zona di video kamera untuk menandai area yang ingin diawasi.
+2. Modul memeriksa kemunculan `fire` (api) atau `smoke` (asap) di dalam setiap zona.
+3. Agar tidak langsung menyala akibat pantulan cahaya atau lampu hazard yang berkedip, deteksi harus bertahan konsisten selama **Durasi deteksi minimum (detik)** (bawaan **5** detik).
+4. Ketika kondisi terpenuhi, modul mencatat kejadian **Api terdeteksi** atau **Asap terdeteksi** disertai lokasi zona dan foto bukti.
+5. Jika sumber api atau asap hilang selama beberapa detik, status zona kembali normal dan siap melaporkan kejadian baru bila muncul lagi.
+
+State api dan asap dicatat terpisah pada zona yang sama, jadi kedipan cahaya tidak menghalangi deteksi asap yang stabil di zona tersebut.
+
+## Jenis kejadian
+
+| Kejadian | Arti |
+| --- | --- |
+| **Api terdeteksi** | Api terlihat konsisten di dalam zona selama durasi konfirmasi. |
+| **Asap terdeteksi** | Asap terlihat konsisten di dalam zona selama durasi konfirmasi. |
+
+## Yang perlu digambar
+
+Minimal satu **zona** berupa poligon dengan minimal 3 titik. Anda dapat menggambar beberapa zona pada kamera yang sama, dan tiap zona memiliki durasi konfirmasi opsional sendiri.
+
+## Pengaturan
+
+| Pengaturan | Bawaan | Pilihan / Rentang | Penjelasan |
+| --- | --- | --- | --- |
+| **Jenis objek** | `fire`, `smoke` | `fire`, `smoke` | Jenis bahaya yang dipantau di dalam zona. |
+| **Durasi deteksi minimum (detik)** | `5` | `0`–`60` | Lama api atau asap harus terdeteksi konsisten sebelum memicu kejadian; membantu menyaring kilatan atau lampu hazard. |
+| **Durasi konfirmasi (detik)** per zona | Kosong | `0`–`60` | Isian di samping nama zona pada editor geometri. Kosongkan untuk memakai nilai modul. |
+| **Keyakinan minimum deteksi** | `0,4` | `0,25`–`0,95` | Skor keyakinan minimum deteksi api atau asap agar diperhitungkan. |
+| **Jeda pengulangan kejadian (detik)** | `60` | `0`–`3600` | Jeda minimum untuk melaporkan ulang bahaya yang masih aktif di zona yang sama; `0` berarti sekali per kejadian hingga padam. |
+
+## Tips
+
+- Gunakan [Ignore Zone](/kamera/cara-membuat-ignore-zone) untuk menutupi sumber api atau nyala cahaya permanen di bingkai kamera, misalnya area pengelasan tetap atau lampu suar di luar area pantauan.
+- Saat memasang modul dengan **Api** dan **Asap** aktif bersamaan, biarkan aturan **Asap terdeteksi** pada tingkat **Peringatan** dan **Api terdeteksi** pada tingkat **Kritis** agar jeda alarm asap tidak menunda peringatan darurat api.
+- Bila kamera menyorot jalan atau area yang sering dilewati pantulan lampu strobo terang, naikkan **Durasi deteksi minimum (detik)** menjadi `6`–`10` detik.
+
+## Batasan
+
+- Deteksi bergantung pada keterlihatan visual di kamera; asap tipis pada pencahayaan sangat gelap atau api yang terhalang benda padat belum tentu terdeteksi.
+- Modul ini berfungsi sebagai peringatan dini visual dan tidak menggantikan sistem detektor asap, panas, atau pemadam kebakaran bersertifikasi K3.
+
+## Lihat juga
+
+- [Cara memasang modul](/modul/cara-memasang-modul)
+- [Cara membuat aturan alarm](/aturan/cara-membuat-aturan-alarm)
+- [Cara membuat Ignore Zone](/kamera/cara-membuat-ignore-zone)
+- [Katalog modul](/modul/katalog-modul)
