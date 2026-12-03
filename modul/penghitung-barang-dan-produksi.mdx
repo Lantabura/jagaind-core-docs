@@ -1,0 +1,76 @@
+---
+title: "Penghitung Barang & Produksi"
+description: "Hitung barang hasil produksi di ujung konveyor atau pintu gudang secara otomatis lewat kamera tampak atas tanpa model deteksi objek, lengkap dengan laporan per shift kerja."
+keywords: ["penghitung barang", "goods counting", "konveyor", "gudang", "shift kerja", "laporan pdf", "ekspor csv"]
+---
+
+Modul **Penghitung Barang & Produksi** menghitung jumlah barang yang melintas di ujung konveyor produksi atau pintu keluar gudang secara otomatis dari kamera menghadap ke bawah. Modul ini berjalan menggunakan deteksi visual gerak tanpa memerlukan model deteksi objek AI, lalu menyusun statistik langsung serta laporan rekapitulasi terpisah per **shift kerja** yang dapat diunduh sebagai **CSV** atau **PDF**.
+
+**Cocok untuk:**
+
+- **Ujung konveyor produksi** dengan kamera menghadap tegak lurus ke bawah untuk menghitung dus, kardus, karung, atau paket hasil produksi
+- **Pintu keluar gudang atau area muat** untuk memantau arus keluar-masuk barang harian per shift kerja
+- **Lini pengemasan multi-produk** yang belum memiliki model deteksi produk terlatih khusus
+
+## Cara kerja
+
+1. Anda memasang kamera menghadap tegak lurus ke bawah (pandangan atas) ke arah sabuk konveyor atau jalur keluar barang, lalu menggambar minimal satu **Garis hitung (konveyor / pintu)** (Tripwire) dengan panah **MASUK** searah aliran utama.
+2. Modul menganalisis perubahan visual pada area di sekitar garis (atau di dalam **Area pantau (ROI opsional)** bila digambar) pada laju bawaan `10` frame per detik tanpa membebani model deteksi objek.
+3. Setiap barang yang bergerak konsisten minimal beberapa frame melintasi garis dihitung ke arah **Searah panah** atau **Arah balik** ke dalam bucket statistik per 5 menit.
+4. Modul ini tidak membuat insiden atau peringatan alarm; seluruh hasil tampil secara langsung dan historis di tab **Laporan & Statistik**.
+
+<Note>
+  Bidang **Objek yang dideteksi** saat ini menampilkan **Belum ada produk terlatih (deteksi visual otomatis)** karena model klasifikasi jenis produk khusus belum ditambahkan. Pilihan ini disiapkan agar nanti Anda dapat memilih jenis produk spesifik setelah model terlatih tersedia, tanpa mengubah cara pemasangan garis atau struktur laporan.
+</Note>
+
+## Yang perlu digambar
+
+- Minimal satu **Garis hitung (konveyor / pintu)** (Tripwire). Arahkan panah **MASUK** mengikuti arah gerak normal barang (misalnya menuju bak penampung atau truk muat).
+- **Area pantau (ROI opsional)**: bila terdapat gerakan lain di tepi layar (misalnya pekerja berjalan di samping sabuk konveyor), gambar poligon mengelilingi permukaan konveyor saja agar gerakan di luar poligon diabaikan. Bila tidak digambar, modul otomatis hanya memantau koridor di sekitar garis hitung.
+- Anda juga dapat memakai **Ignore Zone** kamera untuk menutup bagian sabuk balik atau bayangan lampu tetap yang sering berubah.
+
+## Pengaturan modul
+
+| Pengaturan | Bawaan | Penjelasan |
+| --- | --- | --- |
+| **Garis hitung (konveyor / pintu)** | — | Minimal satu garis Tripwire; menentukan titik dan arah **Searah panah** vs **Arah balik**. |
+| **Area pantau (ROI opsional)** | Kosong | Poligon area sabuk konveyor/lantai muat. Jika kosong, modul otomatis memakai koridor di sekitar garis. |
+| **Objek yang dideteksi** | **Belum ada produk terlatih (deteksi visual otomatis)** | Disiapkan untuk pilihan model jenis produk di masa mendatang; saat ini berjalan penuh dengan deteksi gerak tampak atas. |
+| **Arah penghitungan** | **Dua arah (searah panah & arah balik)** | Pilih **Dua arah (searah panah & arah balik)** untuk mencatat kedua arah, atau **Hanya searah panah (abaikan arah balik)** jika gerak mundur/pantulan harus diabaikan. |
+| **Sensitivitas deteksi** | `0,55` | Rentang `0,1`–`1,0`. Naikkan bila warna dus sangat mirip dengan sabuk konveyor; turunkan bila getaran ringan ikut terbaca. |
+| **Ukuran minimum barang (% luas frame)** | `1,5` | Rentang `0,2`–`30,0`. Menyaring bintik kecil, debu, atau serpihan agar tidak terhitung sebagai barang. |
+| **Ukuran maksimum barang (% luas frame)** | `60,0` | Rentang `5,0`–`95,0`. Mengabaikan perubahan luas yang terlalu besar akibat lampu ruangan atau bayangan besar. |
+| **Frame konfirmasi minimum** | `3` | Rentang `1`–`15`. Jumlah frame berturut-turut objek harus terlacak sebelum perlintasan garisnya dihitung. |
+| **Jeda hitung ulang di garis (detik)** | `0,8` | Rentang `0,0`–`10,0`. Mencegah satu barang yang berhenti sejenak atau bergetar di atas garis terhitung lebih dari satu kali. |
+
+## Melihat Laporan & Shift Kerja
+
+Buka halaman modul **Penghitung Barang & Produksi** di menu kiri lalu pilih tab **Laporan & Statistik** (memerlukan izin **Lihat statistik**):
+
+<Steps>
+  <Step title="Pantau hitungan langsung & shift berjalan">
+    Bagian **Pemantauan Langsung Hari Ini** menampilkan penanda **Shift saat ini** beserta kartu per kamera: **Total hari ini**, **Searah panah**, **Arah balik**, serta rincian **Per titik pantau** yang diperbarui otomatis.
+  </Step>
+  <Step title="Pilih periode dan saring data">
+    Pada bagian **Laporan Rekapitulasi & Shift Kerja**, pilih rentang **Hari ini**, **7 hari**, **Bulan ini**, **30 hari**, atau **Kustom** (**Dari** dan **Sampai**), lalu saring menurut **Kamera**, **Titik pantau**, atau **Shift kerja**. Anda juga dapat mengklik baris pada tabel **Rekapitulasi per Titik Pantau × Shift** untuk menyaring langsung ke satu garis pantau.
+  </Step>
+  <Step title="Sesuaikan jadwal shift kerja">
+    Secara bawaan, laporan membagi data berdasarkan 3 shift industri standar: **Shift 1 (Pagi)** `07:00-15:00`, **Shift 2 (Sore)** `15:00-23:00`, dan **Shift 3 (Malam)** `23:00-07:00` (lintas tengah malam). Tekan **Atur jadwal shift** untuk memilih preset cepat (**3 Shift (07/15/23)**, **2 Shift (07:00 & 19:00)**, **1 Shift (08:00–17:00)**) atau ubah nama dan jam shift sesuai pabrik/gudang Anda lalu tekan **Terapkan**. Jam di luar jadwal yang aktif masuk ke kategori **Di luar shift**.
+  </Step>
+  <Step title="Analisis ringkasan dan unduh PDF / CSV">
+    Tinjau 4 kartu ringkasan (**Total Barang** dengan persentase pembanding periode sebelumnya, **Searah Panah**, **Arah Balik**, dan **Shift Tertinggi**), grafik **Tren Arus Barang**, grafik serta tabel **Perbandingan per Shift Kerja**, **Rekapitulasi per Titik Pantau × Shift**, dan **Rincian Harian per Shift**. Tekan **Unduh CSV** untuk data tabel harian per shift siap olah Excel, atau **Unduh PDF** untuk laporan cetak A4 lengkap.
+  </Step>
+</Steps>
+
+## Batasan dan tips pemasangan
+
+- **Posisi kamera**: pasang kamera mengarah tegak lurus ke bawah (`70°–90°`) agar bentuk barang tidak saling menumpuk antar jalur.
+- **Pencahayaan konstan**: hindari sorot matahari langsung yang berubah cepat atau kedipan bayangan pekerja melintasi konveyor; gunakan **Area pantau (ROI opsional)** atau **Ignore Zone** untuk membatasi area non-konveyor.
+- **Jarak antar-barang**: pastikan terdapat celah visual singkat di antara dua kardus agar **Frame konfirmasi minimum** dapat memisahkan masing-masing barang secara akurat.
+- **Tidak memicu alarm**: modul ini dirancang khusus untuk statistik produksi/gudang sehingga tidak memiliki tab **Aturan** atau **Kejadian**.
+
+## Lihat juga
+
+- [Cara memasang modul](/modul/cara-memasang-modul)
+- [Penghitung Pengunjung](/modul/penghitung-pengunjung)
+- [Ignore Zone](/kamera/ignore-zone)

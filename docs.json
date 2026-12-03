@@ -76,6 +76,7 @@
               "modul/penyusupan-zona",
               "modul/kepadatan-berlebih",
               "modul/penghitung-pengunjung",
+              "modul/penghitung-barang-dan-produksi",
               "modul/perundungan-fisik",
               "modul/deteksi-jatuh"
             ]
