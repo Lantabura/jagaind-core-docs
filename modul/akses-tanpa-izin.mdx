@@ -1,0 +1,67 @@
+---
+title: "Akses Tanpa Izin"
+description: "Deteksi tamu atau pekerja luar yang memasuki pintu atau area terbatas tanpa atribut karyawan, sekaligus pantau jumlah orang masuk, keluar, dan occupancy."
+keywords: ["akses tanpa izin", "tamu", "vendor", "wearpack", "rompi", "pintu produksi", "ruang server", "occupancy"]
+---
+
+Modul **Akses Tanpa Izin** mengawasi pintu masuk dan area terbatas agar tamu, vendor, atau pekerja luar tanpa atribut karyawan langsung terdeteksi. Pada saat yang sama, modul ini menghitung jumlah orang **masuk**, **keluar**, **occupancy**, serta perbandingan **karyawan** dibanding orang **tanpa izin**.
+
+**Cocok untuk:**
+
+- **Pintu ruang produksi** untuk membedakan operator ber-wearpack dari tamu atau pihak luar
+- **Pintu gudang** untuk mengawasi arus keluar-masuk dan memberi peringatan bila orang masuk tanpa rompi keselamatan
+- **Ruang server** atau area terbatas lainnya agar hanya petugas beratribut lengkap yang memasuki atau berada di dalam area
+
+## Cara kerja
+
+1. Anda menggambar **Tripwire** di ambang pintu (dengan panah **masuk** mengarah ke dalam ruangan), menggambar poligon **Area terbatas**, atau menggunakan keduanya sekaligus pada kamera yang sama.
+2. Anda memilih daftar **Atribut karyawan yang diizinkan** (bawaan **Wearpack** atau **Rompi keselamatan**) serta **Aturan pencocokan atribut** (cukup salah satu atau wajib lengkap semua).
+3. Saat seseorang melintasi **Tripwire** ke arah **masuk**, modul memberi jeda **Waktu verifikasi di pintu** (bawaan `1,5` detik) agar pakaian dan atribut terlihat penuh sebelum memastikan statusnya:
+   - Bila atribut karyawan terlihat (termasuk sesaat sebelum atau selama jendela verifikasi), orang tersebut dihitung sebagai **Karyawan masuk** tanpa memicu peringatan.
+   - Bila orang tersebut segera mundur ke arah **keluar** sebelum jendela verifikasi selesai, antrean dibatalkan tanpa peringatan.
+   - Bila hingga akhir jendela verifikasi atribut tidak terdeteksi, modul mencatat kejadian **Masuk tanpa atribut karyawan** dan menambah hitungan **Tanpa izin masuk**.
+4. Di dalam poligon **Area terbatas**, orang tanpa atribut karyawan selama minimal **Durasi minimum di area** (bawaan `2` detik) memicu kejadian **Berada di area terbatas tanpa atribut karyawan**.
+5. Seluruh arus keluar-masuk, occupancy, dan jumlah orang di area tetap dicatat ke tab **Statistik** selama 24 jam, meskipun peringatan dibatasi oleh jadwal shift.
+
+## Jenis kejadian
+
+- **Masuk tanpa atribut karyawan**: tercatat saat orang melintasi **Tripwire** pintu ke arah **masuk** dan tidak menunjukkan atribut karyawan yang disyaratkan hingga jeda verifikasi selesai.
+- **Berada di area terbatas tanpa atribut karyawan**: tercatat saat orang tanpa atribut karyawan bertahan di dalam poligon **Area terbatas** melebihi **Durasi minimum di area**.
+
+Setiap kejadian yang menjadi insiden melalui **Aturan alarm** dilengkapi foto bukti, rekaman klip (bila didukung kamera), status penanganan, serta rincian atribut karyawan yang diminta dan atribut yang terdeteksi.
+
+## Pengaturan modul
+
+Atribut yang dapat dipilih sebagai penanda karyawan mengikuti 7 atribut deteksi objek: **Wearpack** (`wearpack`), **Rompi keselamatan** (`vest`), **Helm keselamatan** (`helmet`), **Helm las** (`welding_helmet`), **Kacamata pelindung** (`goggles`), **Sarung tangan** (`gloves`), dan **Sepatu keselamatan** (`boots`).
+
+| Pengaturan | Bawaan | Penjelasan |
+| --- | --- | --- |
+| **Tripwire pintu** / **Area terbatas** | — | Minimal satu **Tripwire** pintu atau satu poligon **Area terbatas** harus digambar. |
+| **Atribut karyawan yang diizinkan** | **Wearpack**, **Rompi keselamatan** | Daftar atribut atau APD penanda karyawan resmi (minimal 1 dipilih). |
+| **Aturan pencocokan atribut** | **Minimal salah satu atribut (OR)** | Pilih **Minimal salah satu atribut (OR)** bila cukup memakai salah satu atribut terpilih, atau **Harus lengkap semua atribut (AND)** bila seluruh atribut terpilih wajib dipakai bersamaan. |
+| **Waktu verifikasi di pintu (detik)** | `1,5` | Jeda setelah melewati **Tripwire** pintu (rentang `0`–`10` detik) sebelum menyimpulkan tamu/pekerja luar. |
+| **Durasi minimum di area (detik)** | `2` | Lama orang tanpa atribut berada di dalam poligon **Area terbatas** (rentang `0`–`30` detik) sebelum memicu peringatan. |
+| **Ambang keyakinan deteksi atribut** | `0,35` | Batas keyakinan minimum (rentang `0,1`–`0,95`) agar deteksi wearpack, rompi, atau APD dianggap valid. |
+| **Jeda pengulangan peringatan di area (detik)** | `60` | Jarak peringatan ulang bila orang tanpa atribut masih berada di **Area terbatas** (`0` berarti hanya sekali per kehadiran). |
+| **Hari aktif peringatan** | Setiap hari | Kosong berarti peringatan aktif setiap hari; pilih hari tertentu bila pengawasan hanya berlaku pada hari kerja. |
+| **Jam mulai peringatan** / **Jam selesai peringatan** | `00.00` – `00.00` | Rentang jam lokal (`00.00`–`23.00`) berlakunya peringatan; nilai sama berarti 24 jam, dan mendukung shift malam lintas tengah malam (misalnya `22.00`–`06.00`). |
+
+## Tab Statistik
+
+Buka halaman modul **Akses Tanpa Izin** dan pilih tab **Statistik** (memerlukan izin **Lihat statistik**):
+
+- **Sekarang**: menampilkan kartu per kamera berisi **Occupancy sekarang**, **Masuk hari ini**, **Keluar hari ini**, rincian per **Tripwire** (**Karyawan**, **Tanpa izin**, **Masuk**, **Keluar**), serta **Zone Count sekarang** bila poligon area digunakan. Pengguna dengan izin **Reset occupancy** dapat menekan **Reset Occupancy** untuk mengembalikan hitungan okupansi mulai saat itu.
+- **Riwayat**: menampilkan grafik **Lalu Lintas Pintu** (`Total masuk`, `Karyawan masuk`, `Tanpa izin masuk`, `Keluar`) dan **Jumlah Orang di Area** (`Maksimum` dengan garis penuh dan `Rata-rata` dengan garis putus-putus), dilengkapi filter periode (**Hari ini**, **Kemarin**, **7 hari**, **30 hari**, **Kustom**), filter kamera, filter seri, dan tombol **Ekspor CSV**.
+
+## Batasan dan tips pemasangan
+
+- Arahkan panah **masuk** pada **Tripwire** tepat ke sisi dalam ruangan. Orang yang berjalan ke arah **keluar** dihitung di statistik keluar tetapi tidak pernah memicu peringatan akses tanpa izin.
+- Pasang kamera menghadap pintu atau koridor dengan pencahayaan cukup sehingga pakaian/rompi karyawan terlihat jelas dalam 1–2 detik setelah melewati pintu.
+- Modul mengenali karyawan dari 7 kelas atribut yang didukung model deteksi objek. Seragam kantor non-APD tanpa **Wearpack** atau **Rompi keselamatan** tidak dikenali sebagai atribut karyawan.
+
+## Lihat juga
+
+- [Cara memasang modul](/modul/cara-memasang-modul)
+- [Penghitung Pengunjung](/modul/penghitung-pengunjung)
+- [Cara melihat riwayat insiden](/pemantauan/cara-melihat-riwayat-insiden)
+- [Cara kerja notifikasi](/notifikasi/cara-kerja-notifikasi)

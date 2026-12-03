@@ -72,6 +72,7 @@
               "modul/area-drop-off",
               "modul/keselamatan-jalur-bahaya",
               "modul/deteksi-apd",
+              "modul/akses-tanpa-izin",
               "modul/penyusupan-zona",
               "modul/kepadatan-berlebih",
               "modul/penghitung-pengunjung",
