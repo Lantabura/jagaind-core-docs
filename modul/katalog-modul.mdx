@@ -56,14 +56,17 @@ Halaman modul merangkum pemakaian satu modul di semua kamera.
 - **Panduan** (atau tautan **Cara kerja** di bawah deskripsi) membuka ilustrasi cara kerja modul beserta keterangan warnanya, contoh penggunaan, langkah pemakaian, dan **Info teknis**.
 - **Pasang di Kamera** (atau **Pasang di Kamera Lain** bila modul sudah terpasang) membuka daftar kamera yang bisa dipasangi. Pilih **Pasang** di salah satu kamera untuk langsung masuk ke langkah pemasangan modul itu di halaman kamera. Pengguna tanpa izin **Kelola modul** melihat tombol **Buka Kamera**. Selagi AI Worker tidak terhubung, tombol **Pasang** dinonaktifkan.
 - Baris status menunjukkan keadaan modul: berjalan di berapa dari berapa kamera, jumlah aturan aktif, dan kamera bermasalah. Bila belum ada kamera yang memasangnya, baris ini berbunyi **Belum dipasang di kamera mana pun**.
-- Tab **Kamera** menampilkan setiap kamera yang memasang modul, lengkap dengan gambar terakhir, status modul, dan aturan peringatannya. Pilih **Atur di Kamera** untuk mengubahnya, atau kartu **Pasang di kamera lain** untuk melihat kamera yang belum memakai modul ini. Bila belum ada kamera yang memasang modul, halaman menampilkan cara kerja singkat dan daftar kamera dengan tombol **Pasang**; tab tidak ditampilkan karena belum ada isinya.
-- Tab **Kejadian** menampilkan insiden terbuka dari modul ini, dengan angka bila ada yang belum diakui. Tab ini hanya ada untuk modul peringatan, untuk pengguna dengan izin **Lihat insiden**, dan setelah modul terpasang di kamera atau masih punya insiden terbuka.
+- Tab **Analitik** tampil sebagai tab bawaan untuk modul peringatan tanpa tab statistik/identitas khusus (bagi pengguna dengan izin **Lihat insiden**). Tab ini menampilkan **Insight Utama**, KPI termasuk rata-rata waktu respons, grafik tren harian serta jam puncak, tabel hotspot kamera/zona, riwayat kejadian, dan ekspor CSV/PDF.
+- Tab **Kamera** menampilkan setiap kamera yang memasang modul, lengkap dengan gambar terakhir, status modul, dan aturan peringatannya. Pilih **Atur di Kamera** untuk mengubahnya, atau kartu **Pasang di kamera lain** untuk melihat kamera yang belum memakai modul ini. Bila belum ada kamera yang memasang modul, tab **Kamera** menampilkan cara kerja singkat dan daftar kamera dengan tombol **Pasang**.
+- Tab **Kejadian** menampilkan daftar kronologi insiden modul ini, dengan angka di label tab bila ada yang belum diakui. Tab ini hanya ada untuk modul peringatan dan untuk pengguna dengan izin **Lihat insiden**.
 
-Beberapa modul punya tab tambahan:
+Beberapa modul punya tab khusus di depan atau bersama tab **Analitik**:
 
-- **Penghitung Pengunjung**: tab **Statistik**.
-- **Pengenalan Wajah**: tab **Orang Terdaftar** dan **Wajah Tak Dikenal**.
-- **Deteksi APD (K3)**: tab **Rekapitulasi K3** (statistik mingguan/bulanan dan ekspor PDF/CSV) dan tab **Zona K3**.
+- **Penghitung Pengunjung**: tab **Statistik** (bawaan).
+- **Penghitung Barang & Produksi**: tab **Laporan & Statistik** (bawaan).
+- **Akses Tanpa Izin**: tab **Statistik** (bawaan) dan tab **Analitik**.
+- **Pengenalan Wajah**: tab **Orang Terdaftar** (bawaan), **Wajah Tak Dikenal**, dan **Analitik**.
+- **Deteksi APD (K3)**: tab **Rekapitulasi K3** (bawaan, statistik mingguan/bulanan dan ekspor PDF/CSV) serta tab **Zona K3**.
 
 ## Bila katalog kosong
 

@@ -1,0 +1,57 @@
+---
+title: "Cara membaca Analitik dan Insight Utama"
+sidebarTitle: "Analitik dan Insight"
+description: "Tinjau ringkasan kejadian lintas modul, Insight Utama untuk supervisor, jam puncak, waktu respons, perbandingan modul, dan laporan CSV/PDF."
+keywords: ["analitik", "insight", "rekap", "kpi", "jam puncak", "csv", "pdf", "supervisor"]
+---
+
+Halaman **Analitik** adalah beranda operasional bagi supervisor dan operator yang memiliki izin **Lihat insiden**. Dari sini Anda dapat menilai tren kejadian di seluruh modul, membaca ringkasan **Insight Utama** yang disusun otomatis, memantau metrik operasional langsung, serta beralih ke analisis mendalam tiap modul.
+
+<Note>
+  Akun yang hanya memiliki izin **Lihat kamera** tanpa **Lihat insiden** akan otomatis diarahkan ke layar **Pantau** saat membuka alamat utama dashboard (`/`).
+</Note>
+
+## Sebelum mulai
+
+- Akun Anda punya izin **Lihat insiden**.
+- Untuk menyaring berdasarkan kamera dan melihat bilah status kamera serta menelusuri semua modul di mode **Per Modul**, akun Anda juga butuh izin **Lihat kamera**.
+- Untuk melihat kartu **Metrik operasional hari ini** serta tab statistik modul hitung, Anda butuh izin **Lihat statistik**.
+
+## Membuka halaman Analitik
+
+Pilih **Analitik** di menu kiri (paling atas pada grup **Pemantauan**). Bagian atas halaman langsung menampilkan:
+
+- **Mode tampilan**: beralih antara **Semua Kejadian** (ringkasan lintas seluruh modul) dan **Per Modul** (analisis khusus satu modul).
+- **Buka Pantau**: tautan cepat ke layar pemantauan kamera langsung beserta antrean alarm aktif.
+- **Ringkasan status operasional langsung**: jumlah kamera aktif dibanding total kamera, status **AI Worker** (**Terhubung** atau **Terputus**), serta jumlah insiden yang belum diakui di antrean aktif.
+
+## Membaca mode Semua Kejadian
+
+Gunakan mode **Semua Kejadian** untuk melihat gambaran besar lokasi secara menyeluruh:
+
+1. **Saring periode dan cakupan**: pilih **Hari ini**, **7 hari**, **Mingguan** (Senin–Minggu), **Bulanan**, atau **Kustom** (`YYYY-MM-DD`), lalu saring menurut **Kamera**, **Keparahan** (**Kritis**, **Peringatan**, **Info**), dan **Penanganan** (**Belum ditangani**, **Dalam penanganan**, **Selesai ditangani**, **Positif palsu**). Pilih **Atur ulang** bila ingin menghapus filter aktif.
+2. **Ekspor laporan**: pilih **Unduh CSV** atau **Unduh PDF (.pdf)** untuk menyimpan rekap lintas modul sesuai filter dan zona waktu peramban yang sedang aktif.
+3. **Insight Utama**: empat kartu ringkasan otomatis yang menyoroti arah kenaikan atau penurunan kejadian dibanding periode sebelumnya, modul atau lokasi terpadat, jam puncak kejadian, serta rata-rata waktu pengakuan (*acknowledge*) dan persentase penyelesaian. Kartu titik rawan menyediakan tombol aksi cepat untuk langsung menyaring kamera atau membuka mode **Per Modul**.
+4. **Kartu KPI ringkas**: menampilkan **Total kejadian** beserta selisih periode sebelumnya, rasio **Kritis & peringatan**, jumlah **Menunggu tindak lanjut**, **Tingkat penyelesaian**, serta **Rata-rata respons** dan waktu penanganan rata-rata.
+5. **Metrik operasional hari ini**: bila modul **Penghitung Pengunjung**, **Penghitung Barang & Produksi**, atau **Akses Tanpa Izin** terpasang dan Anda punya izin **Lihat statistik**, ringkasan okupansi dan hitungan hari ini tampil langsung beserta tombol pintas ke laporannya.
+6. **Grafik analisis**: **Tren kejadian harian** (dapat dialihkan menurut **Keparahan** atau **Penanganan**), **Distribusi jam puncak (24 jam)** sesuai zona waktu lokal, dan **Kejadian per modul** terbanyak.
+7. **Perbandingan per modul**: tabel ringkas total, tren periode lalu, jumlah Kritis, Peringatan, Terbuka, Selesai, dan waktu kejadian terakhir. Klik baris mana saja untuk langsung masuk ke analisis detail modul tersebut.
+8. **Hotspot dan riwayat terbaru**: tabel **Hotspot kamera** dan **Hotspot zona / garis** (klik baris kamera untuk menyaring) serta tabel **Riwayat kejadian terbaru**. Klik satu baris insiden untuk membuka laci detail, melihat bukti foto/klip, mengakui insiden, atau menyimpan catatan tindak lanjut.
+
+## Menganalisis Per Modul
+
+Anda dapat membuka analisis satu modul dari dua tempat:
+
+- Pilih mode **Per Modul** di halaman **Analitik** (atau klik baris modul di tabel **Perbandingan per modul**), lalu pilih modul pada bilah pemilih di atas. Tombol **Buka Halaman Modul** membawa Anda ke halaman pengelolaan penuh modul itu.
+- Buka langsung dari menu kiri **Modul Analitik** > pilih modul. Untuk seluruh modul peringatan tanpa tab statistik khusus (seperti **Lintas Garis**, **Deteksi Jatuh**, **Berdiam Terlalu Lama**, dan **Penyusupan Zona**), tab **Analitik** terbuka secara bawaan sebelum **Kamera** dan **Kejadian**. Modul **Pengenalan Wajah** dan **Akses Tanpa Izin** menampilkan tab **Analitik** setelah tab utamanya, sedangkan **Deteksi APD (K3)** memakai tab **Rekapitulasi K3**.
+
+## Batasan
+
+- Perbandingan periode (**Tren**) baru menampilkan persentase perubahan jika periode pembanding sebelumnya memiliki minimal satu kejadian yang cocok dengan filter aktif.
+- Jika periode **Kustom** belum memiliki tanggal mulai dan tanggal akhir yang valid (`Dari <= Sampai`), permintaan rekap dan daftar kejadian belum dikirim.
+
+## Lihat juga
+
+- [Cara memantau kamera di layar Pantau](/pemantauan/cara-memantau-kamera)
+- [Cara menanggapi insiden](/pemantauan/cara-menanggapi-insiden)
+- [Katalog modul](/modul/katalog-modul)

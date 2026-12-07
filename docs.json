@@ -41,6 +41,7 @@
       {
         "group": "Pemantauan",
         "pages": [
+          "pemantauan/analitik-dan-insight",
           "pemantauan/cara-memantau-kamera",
           "pemantauan/cara-menanggapi-insiden",
           "pemantauan/cara-melihat-riwayat-insiden",

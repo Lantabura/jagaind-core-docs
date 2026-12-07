@@ -5,16 +5,17 @@ description: "Baca layar Pantau: video langsung, garis dan area yang diawasi, st
 keywords: ["pantau", "live view", "video langsung", "grid kamera", "dashboard"]
 ---
 
-Layar **Pantau** adalah halaman utama untuk petugas jaga. Setiap kamera tampil sebagai satu kotak berisi video langsung, garis dan area yang diawasi AI, serta ringkasan kejadian hari ini.
+Layar **Pantau** menampilkan seluruh kamera secara langsung untuk petugas jaga. Setiap kamera tampil sebagai satu kotak berisi video langsung, garis dan area yang diawasi AI, serta ringkasan kejadian hari ini. Bagi pengguna yang memiliki izin **Lihat insiden**, halaman awal dashboard (`/`) membuka **Analitik**, sedangkan layar **Pantau** dibuka lewat menu **Pantau** (`/monitor`) atau tombol **Buka Pantau**.
 
 ## Sebelum mulai
 
 - Akun Anda punya izin **Lihat kamera**. Untuk menonton video langsung, Anda juga butuh izin **Lihat siaran langsung**.
+- Pengguna dengan izin **Lihat kamera** tanpa **Lihat insiden** otomatis diarahkan langsung ke layar **Pantau** saat membuka halaman utama dashboard.
 - Admin sudah menambahkan kamera. Bila belum, layar Pantau menampilkan **Belum ada kamera yang dipantau**.
 
 ## Membuka layar Pantau
 
-Pilih **Pantau** di menu kiri. Angka di samping menu **Pantau** menunjukkan jumlah insiden Kritis dan Peringatan yang belum diakui.
+Pilih **Pantau** di menu kiri, atau pilih tombol **Buka Pantau** dari kanan atas halaman **Analitik**. Angka di samping menu **Pantau** menunjukkan jumlah insiden Kritis dan Peringatan yang belum diakui.
 
 ![Layar Pantau dengan satu kotak kamera dan panel Perlu ditanggapi di kanan](/images/pantau/pantau.png)
 
@@ -78,6 +79,7 @@ Bagian atas layar Pantau menampilkan peringatan bila server bermasalah:
 
 ## Lihat juga
 
+- [Cara membaca Analitik dan Insight Utama](/pemantauan/analitik-dan-insight)
 - [Cara menanggapi insiden](/pemantauan/cara-menanggapi-insiden)
 - [Cara mengatasi video tidak tampil](/bantuan/cara-mengatasi-video-tidak-tampil)
 - [Cara memakai mode debug](/kamera/cara-memakai-mode-debug)
