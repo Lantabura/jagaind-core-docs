@@ -1,10 +1,10 @@
 ---
 title: "Perundungan Fisik"
-description: "Deteksi pukulan, tendangan, dorongan hingga terjatuh, dan pergulatan antara dua orang berdasarkan pose tubuh."
-keywords: ["perundungan", "bullying", "perkelahian", "kekerasan", "pose"]
+description: "Deteksi preventif dua tingkat untuk interaksi fisik berisiko hingga pukulan, tendangan, dorongan hingga terjatuh, dan pergulatan dari pose tubuh, dengan zona pantauan opsional serta verifikasi urutan pose."
+keywords: ["perundungan", "bullying", "perkelahian", "kekerasan", "pose", "perhatian dini"]
 ---
 
-Modul **Perundungan Fisik** mendeteksi pukulan, tendangan, dorongan hingga terjatuh, dan pergulatan antara dua orang. Modul membaca pose tubuh setiap orang, lalu menilai interaksi antarorang yang berdekatan.
+Modul **Perundungan Fisik** mendeteksi interaksi fisik berisiko hingga tindakan perundungan aktif seperti pukulan, tendangan, dorongan hingga terjatuh, dan pergulatan antara dua orang. Modul membaca pose 17 titik tubuh setiap orang, menilai kinematika interaksi serta reaksi korban, lalu mengekskalasi dari perhatian dini ke insiden intervensi bila bukti berlanjut.
 
 **Cocok untuk:**
 
@@ -14,41 +14,56 @@ Modul **Perundungan Fisik** mendeteksi pukulan, tendangan, dorongan hingga terja
 
 ## Cara kerja
 
-1. Modul mencari pasangan orang yang cukup dekat untuk berinteraksi.
-2. Modul menilai gerakan tangan dan kaki yang mendekati orang lain, serta tanda lain seperti orang terjatuh.
-3. Bila bukti agresi bertahan dalam jendela waktu tertentu, modul mencatat kejadian beserta peran pelaku dan korban.
+1. Modul memantau pasangan orang yang berdekatan di seluruh layar, atau khusus di dalam **Zona pantauan (opsional)** bila Anda menggambar poligon area pantauan.
+2. Tahap awal menilai gerakan tangan dan kaki yang mendekati korban, dorongan tubuh, serta reaksi korban (seperti mundur, menunduk, menangkis, atau jatuh) agar gerakan singkat seperti tos tidak mudah memicu alarm palsu.
+3. Bila bukti agresi bertahan memenuhi **Durasi bukti minimum (detik)**, modul mencatat kejadian perhatian dini **Interaksi fisik berisiko (perlu perhatian)** agar petugas bisa memantau lebih awal sebelum eskalasi.
+4. Bila agresi berlanjut memenuhi **Durasi eskalasi intervensi (detik)**, terjadi serangan berulang sesuai **Jumlah serangan untuk eskalasi**, atau terjadi dorongan kuat hingga korban terjatuh, status dinaikkan ke kejadian intervensi.
+5. Bila **Aktifkan verifikasi urutan pose (Tahap 2A)** aktif, verifikasi urutan gerakan 1,5 detik berjalan secara asinkron untuk menyaring interaksi ramah atau bercanda sebelum insiden intervensi dilaporkan. Verifikasi ini memakai heuristik urutan pose bawaan secara otomatis, atau model ONNX opsional di folder `models/bullying_verifier/` bila tersedia.
 
-Modul butuh minimal dua orang di gambar. Tidak ada garis atau area yang perlu digambar.
+Modul butuh minimal dua orang di gambar. Menggambar **Zona pantauan (opsional)** tidak wajib: biarkan kosong untuk memantau **Seluruh layar (opsional)**, atau gambar satu maupun beberapa zona bila hanya ingin memantau area tertentu.
+
+Saat **Kirim peringatan ke petugas** dicentang di alur pemasangan, JagaInd menyiapkan dua aturan alarm bawaan: tingkat **Peringatan** untuk **Interaksi fisik berisiko (perlu perhatian)** dan tingkat **Kritis** untuk empat kejadian intervensi.
 
 ## Jenis kejadian
 
-| Kejadian |
-| --- |
-| **Memukul orang lain** |
-| **Menendang orang lain** |
-| **Mendorong hingga terjatuh** |
-| **Bergulat atau membanting** |
+| Kejadian | Tahap | Aturan bawaan |
+| --- | --- | --- |
+| **Interaksi fisik berisiko (perlu perhatian)** | Perhatian dini | **Peringatan** |
+| **Memukul orang lain** | Intervensi | **Kritis** |
+| **Menendang orang lain** | Intervensi | **Kritis** |
+| **Mendorong hingga terjatuh** | Intervensi | **Kritis** |
+| **Bergulat atau membanting** | Intervensi | **Kritis** |
 
-Detail insiden menampilkan **Pelaku**, **Korban**, **Orang di sekitar**, dan **Skor agresi**.
+Detail insiden menampilkan **Pelaku**, **Korban**, **Orang di sekitar**, **Tingkat** (**Perhatian dini** atau **Intervensi**), **Durasi bukti**, **Jumlah serangan**, **Verifikasi pose** (bila aktif), **Zona** (bila memakai zona pantauan), dan **Skor agresi**.
 
 ## Pengaturan
 
 | Pengaturan | Bawaan | Rentang | Penjelasan |
 | --- | --- | --- | --- |
+| **Zona pantauan (opsional)** | Kosong (seluruh layar) | Poligon minimal 3 titik | Kosongkan untuk memantau seluruh layar; gambar poligon untuk membatasi deteksi pada area tertentu. |
 | **Ambang jarak interaksi** | 1,35 | 0,5–3,0 | Jarak antartubuh, dalam kelipatan tinggi badan, agar dua orang dianggap berinteraksi. |
 | **Kecepatan pukulan minimum** | 2,0 | 0,5–10,0 | Kecepatan tangan atau kaki yang mendekati korban, dalam tinggi badan per detik. |
 | **Ambang skor agresi** | 0,5 | 0,1–1,0 | Skor interaksi yang harus tercapai agar dihitung sebagai bukti agresi. |
+| **Durasi bukti minimum (detik)** | 0,24 | 0,10–3,0 | Lama bukti agresi harus bertahan dalam jendela waktu sebelum peringatan awal menyala. |
+| **Durasi eskalasi intervensi (detik)** | 1,2 | 0,3–10,0 | Lama bukti agresi berkelanjutan sebelum dinaikkan dari perhatian dini ke insiden perundungan aktif. |
+| **Jumlah serangan untuk eskalasi** | 2 | 1–10 | Jumlah kejadian agresi terpisah dalam jendela eskalasi untuk menaikkan status ke intervensi. |
+| **Wajibkan reaksi korban** | Aktif | Aktif / Nonaktif | Menolak gerakan tangan tunggal tanpa reaksi korban (mundur, menunduk, menangkis, atau jatuh) untuk menekan alarm palsu seperti tos. |
+| **Aktifkan verifikasi urutan pose (Tahap 2A)** | Aktif | Aktif / Nonaktif | Menjalankan verifikasi urutan gerakan 1,5 detik secara asinkron untuk menyaring alarm palsu seperti tos dan berpapasan. |
+| **Ambang skor verifikasi agresi** | 0,55 | 0,1–0,95 | Probabilitas agresi minimum dari verifikasi urutan pose agar insiden dinaikkan ke tingkat intervensi. |
 | **Durasi tahan alarm (detik)** | 0,85 | 0,1–10,0 | Lama status agresi bertahan setelah bukti terakhir hilang. |
 
 ## Tips
 
 - Arahkan kamera ke area interaksi dari samping dan tidak terhalang.
-- Bila alarm terlalu sering, naikkan **Ambang skor agresi** atau **Kecepatan pukulan minimum** sedikit demi sedikit. Bila kejadian terlewat, turunkan.
-- Buat aturan alarm hanya untuk jenis kejadian yang ingin dilaporkan.
+- Gunakan **Zona pantauan (opsional)** bila kamera mencakup area lalu-lalang yang luas tetapi Anda hanya ingin mengawasi titik rawan tertentu seperti sudut koridor atau gerbang.
+- Bila alarm palsu muncul dari interaksi singkat seperti tos atau berpelukan, pastikan **Wajibkan reaksi korban** dan **Aktifkan verifikasi urutan pose (Tahap 2A)** aktif, lalu naikkan **Ambang skor verifikasi agresi**, **Ambang skor agresi**, atau **Durasi bukti minimum (detik)** sedikit demi sedikit.
+- Bila serangan cepat terlewat sebelum naik menjadi **Kritis**, turunkan **Durasi eskalasi intervensi (detik)** atau ubah **Jumlah serangan untuk eskalasi** menjadi `1`.
+- Buat atau sesuaikan aturan alarm bila Anda hanya ingin menindak jenis kejadian tertentu.
 
 ## Batasan
 
-- Modul ini memakai model pose dan berjalan pada kecepatan analisis yang tinggi, sehingga lebih berat untuk server dibanding modul lain.
+- Modul ini memakai model pose dan berjalan pada kecepatan analisis yang tinggi (bawaan 25 FPS saat aktif), sehingga lebih berat untuk server dibanding modul deteksi objek biasa.
+- Model verifikasi urutan pose di `models/bullying_verifier/` bersifat opsional: jika berkas model belum dipasang, modul tetap aktif dan memakai heuristik urutan pose bawaan tanpa menggagalkan pemasangan modul.
 - Hasil deteksi dipengaruhi sudut kamera, jarak, dan benda yang menghalangi. Uji di lokasi sebelum mengandalkannya.
 
 ## Lihat juga
