@@ -4,7 +4,7 @@ description: "Awasi kepatuhan Alat Pelindung Diri per zona keselamatan kerja, ca
 keywords: ["apd", "ppe", "k3", "keselamatan kerja", "helm", "rompi", "welder", "rekap", "pdf"]
 ---
 
-Modul **Deteksi APD (K3)** memantau penggunaan Alat Pelindung Diri (APD) pekerja di satu atau beberapa zona keselamatan kerja pada kamera yang sama. Setiap zona memiliki aturan APD wajib, jadwal aktif, dan mode deteksi tersendiri.
+Modul **Deteksi APD (K3)** memantau penggunaan Alat Pelindung Diri (APD) pekerja di satu atau beberapa zona keselamatan kerja pada kamera yang sama. Setiap zona memiliki aturan APD wajib dan jadwal aktif tersendiri.
 
 **Cocok untuk:**
 
@@ -15,7 +15,7 @@ Modul **Deteksi APD (K3)** memantau penggunaan Alat Pelindung Diri (APD) pekerja
 ## Cara kerja
 
 1. Anda menggambar satu atau beberapa poligon zona K3 di kamera dan memberi nama tiap zona (misalnya **Zona Welder**, **Zona Produksi**, atau **Zona Gudang**).
-2. Untuk tiap zona, Anda memilih **Template zona K3** atau mencentang daftar **APD wajib dipakai**, menentukan **Mode deteksi APD**, serta mengatur **Jadwal aktif zona** dan sakelar aktif/nonaktif zona.
+2. Untuk tiap zona, Anda memilih **Template zona K3** atau mencentang daftar **APD wajib dipakai**, serta mengatur **Jadwal aktif zona** dan sakelar aktif/nonaktif zona.
 3. Saat orang berada di dalam poligon zona aktif selama minimal **Durasi konfirmasi pelanggaran** (`min_duration_seconds`, bawaan `2,5` detik) dengan APD wajib yang tidak lengkap, modul mencatat kejadian **Pelanggaran APD**.
 4. Sistem menyimpan foto bukti pelanggaran lengkap dengan kotak objek, waktu kejadian, lokasi kamera dan zona, serta daftar APD yang belum dipakai.
 5. Dari halaman modul **Deteksi APD (K3)**, Anda dapat mengelola aturan zona di tab **Zona K3** dan meninjau statistik periode **Mingguan**, **Bulanan**, atau **Rentang kustom** di tab **Rekapitulasi K3** beserta unduhan **CSV** dan **PDF (.pdf)**.
@@ -29,7 +29,7 @@ APD yang dapat diwajibkan per zona:
 - **Helm safety** (`helmet`)
 - **Helm las** (`welding_helmet`)
 - **Kacamata safety** (`goggles`)
-- **Rompi safety** (`vest`)
+- **Rompi safety** (`vest`, kelas model `safety_vest`)
 - **Wearpack** (`wearpack`)
 - **Sarung tangan** (`gloves`)
 - **Sepatu safety** (`boots`)
@@ -47,7 +47,6 @@ Anda dapat mengatur tiap zona saat memasang modul di halaman kamera maupun lewat
 | **Status deteksi zona** | Mengaktifkan atau menonaktifkan pengawasan di zona tertentu tanpa menghapus poligon. |
 | **Template zona K3** | Pilihan cepat untuk **Zona Welder** (helm las, sarung tangan, sepatu safety), **Zona Produksi** (helm safety, rompi safety, sepatu safety), dan **Zona Gudang** (helm safety, rompi safety). |
 | **APD wajib dipakai** | Checklist 7 jenis APD yang wajib terpenuhi di dalam zona tersebut (minimal 1 APD dipilih). |
-| **Mode deteksi APD** | **Ketat (wajib terdeteksi)** mengharuskan APD terlihat jelas di tubuh pekerja; **Deteksi tidak memakai (anti positif palsu)** hanya melapor bila deteksi negatif terkonfirmasi (helm las dan wearpack tetap dipantau dengan kehadiran positif karena tidak memiliki kelas negatif). |
 | **Jadwal aktif zona** | Hari dalam seminggu serta jam mulai dan selesai pengawasan di zona tersebut. |
 
 ## Dokumentasi pelanggaran & tindak lanjut
