@@ -16,7 +16,7 @@ Modul **Deteksi APD (K3)** memantau penggunaan Alat Pelindung Diri (APD) pekerja
 
 1. Anda menggambar satu atau beberapa poligon zona K3 di kamera dan memberi nama tiap zona (misalnya **Zona Welder**, **Zona Produksi**, atau **Zona Gudang**).
 2. Untuk tiap zona, Anda memilih **Template zona K3** atau mencentang daftar **APD wajib dipakai**, serta mengatur **Jadwal aktif zona** dan sakelar aktif/nonaktif zona.
-3. Saat orang berada di dalam poligon zona aktif selama minimal **Durasi konfirmasi pelanggaran** (`min_duration_seconds`, bawaan `2,5` detik) dengan APD wajib yang tidak lengkap, modul mencatat kejadian **Pelanggaran APD**.
+3. Saat orang berada di dalam poligon zona aktif dengan APD wajib yang tidak terlihat selama minimal **Durasi konfirmasi pelanggaran** (`min_duration_seconds`, bawaan `2` detik), modul mencatat kejadian **Pelanggaran APD**. APD yang sebelumnya sudah terlihat pada pekerja tersebut tetap dianggap dipakai selama masa ingatan APD (lihat [Ingatan APD](#ingatan-apd)).
 4. Sistem menyimpan foto bukti pelanggaran lengkap dengan kotak objek, waktu kejadian, lokasi kamera dan zona, serta daftar APD yang belum dipakai.
 5. Dari halaman modul **Deteksi APD (K3)**, Anda dapat mengelola aturan zona di tab **Zona K3** dan meninjau statistik periode **Mingguan**, **Bulanan**, atau **Rentang kustom** di tab **Rekapitulasi K3** beserta unduhan **CSV** dan **PDF (.pdf)**.
 
@@ -37,6 +37,19 @@ APD yang dapat diwajibkan per zona:
 <Note>
   Sebagian kamera bersudut rendah memotong area kaki di tepi paling bawah gambar. Sistem mengabaikan pemeriksaan **Sepatu safety** ketika batas bawah tubuh pekerja menyentuh tepi bawah frame agar tidak memicu pelanggaran palsu.
 </Note>
+
+## Ingatan APD
+
+Model deteksi kadang kehilangan helm atau rompi selama beberapa saat, misalnya saat pekerja menunduk, membelakangi kamera, atau tertutup benda lain. Agar kedipan deteksi ini tidak dicatat sebagai pelanggaran, modul mengingat APD yang sudah terlihat pada setiap pekerja:
+
+- APD yang terlihat minimal 2 kali pada pekerja tetap dianggap dipakai selama **Ingat APD yang pernah terlihat (detik)** (`ppe_memory_seconds`, bawaan `30` detik) sejak terakhir terlihat. Setiap kali APD terlihat lagi, hitungan waktunya dimulai ulang.
+- APD yang baru terlihat 1 kali hanya diingat 1 detik, sehingga satu deteksi keliru tidak membebaskan pekerja tanpa APD dari pelanggaran.
+- Ingatan tetap terbawa saat pekerja berpindah ke zona K3 lain di kamera yang sama, dan saat pekerja sempat tidak terdeteksi hingga 10 detik di posisi yang sama.
+- Pelanggaran baru dihitung setelah masa ingatan habis. Dengan pengaturan bawaan, pekerja yang benar-benar melepas helm tercatat setelah helmnya tidak terlihat sama sekali selama sekitar `30` detik ditambah **Durasi konfirmasi pelanggaran**.
+
+Atur nilai `0` bila Anda ingin pelepasan APD tercatat secepat mungkin. Dengan nilai `0`, APD hanya diingat 1 detik setelah terakhir terlihat, sehingga pelanggaran palsu akibat kedipan deteksi lebih sering muncul.
+
+Saat **Mode debug** aktif di halaman kamera, label pekerja menampilkan APD yang sedang diingat beserta sisa waktunya, misalnya `APD lengkap · helm keselamatan diingat 12 dtk`.
 
 ## Pengaturan per zona K3
 
