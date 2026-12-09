@@ -1,19 +1,21 @@
 ---
 title: "Keselamatan Jalur Bahaya"
-description: "Pencegahan kecelakaan di jalur kendaraan dengan pemberitahuan saat target memasuki zona bahaya dan peringatan dini saat kendaraan bergerak mendekat."
-keywords: ["jalur bahaya", "keselamatan kerja", "forklift", "truk", "preventif", "k3", "gudang", "zona"]
+description: "Pencegahan kecelakaan di jalur kendaraan dengan pemberitahuan saat target memasuki zona bahaya, peringatan dini saat kendaraan bergerak mendekat, dan peringatan saat benda seperti palet tertinggal menghalangi jalur."
+keywords: ["jalur bahaya", "keselamatan kerja", "forklift", "truk", "preventif", "k3", "gudang", "zona", "palet", "penghalang"]
 ---
 
-Modul **Keselamatan Jalur Bahaya** membantu mencegah kecelakaan di lorong atau area kerja bersama secara **preventif** dalam dua tingkat:
+Modul **Keselamatan Jalur Bahaya** membantu mencegah kecelakaan di lorong atau area kerja bersama secara **preventif** dengan tiga jenis pemberitahuan:
 
 1. **Info saat target masuk jalur bahaya** (**Masuk ke jalur bahaya**) — langsung memberi tahu petugas begitu pejalan kaki (`person`) atau objek target lain memasuki **Zona jalur bahaya**, bahkan sebelum ada kendaraan.
 2. **Peringatan saat kendaraan mendekat** (**Kendaraan mendekati jalur bahaya**) — memberi peringatan dini saat kendaraan bergerak (bawaannya `forklift`, dapat diganti ke truk, mobil, motor, atau kendaraan lain) melaju ke arah zona bahaya atau target di dalamnya, baik dari luar zona, dari jauh di dalam zona, maupun saat jaraknya sudah dekat.
+3. **Peringatan saat jalur terhalang benda** (**Jalur terhalang benda**) — memberi peringatan saat benda yang Anda pilih, misalnya palet kayu (`wood_pallet`) atau kardus (`cardboard_box`), tertinggal diam di dalam zona. Fitur ini nonaktif sampai **Benda penghalang di jalur** diisi.
 
 **Cocok untuk:**
 
 - Lorong gudang tempat pekerja perlu langsung diketahui bila masuk ke jalur lintas forklift
 - Area bongkar muat agar petugas mendapat peringatan dini saat truk, van, atau forklift mulai mendekati pekerja atau kendaraan lain di zona kerja
 - Persimpangan logistik atau pintu gudang untuk mencegah benturan sebelum jarak terlalu mepet
+- Lorong forklift yang harus tetap bebas dari palet, kardus, atau tangga yang ditinggal di tengah jalur
 
 ## Cara kerja
 
@@ -23,7 +25,8 @@ Modul **Keselamatan Jalur Bahaya** membantu mencegah kecelakaan di lorong atau a
 4. Pengemudi (`person`) yang duduk di dalam kabin kendaraan secara bawaan diabaikan oleh **Abaikan pengemudi kendaraan** agar tidak memicu info masuk jalur ataupun peringatan.
 5. Modul melacak vektor arah gerak kendaraan maupun target. Saat kendaraan bergerak mendekati jalur bahaya (proyeksi dalam **Horison peringatan kendaraan mendekat**) atau memasuki **Batas jarak dekat** dari target, modul mencatat **Kendaraan mendekati jalur bahaya**.
 6. Kendaraan yang sedang parkir, melaju menjauh, atau melintas paralel di jalur aman tidak memicu peringatan **Kendaraan mendekati jalur bahaya**.
-7. Saat pemasangan lewat wizard dashboard, sistem otomatis membuat **dua aturan terpisah** (`Info` untuk masuk ke jalur bahaya dan tingkat pilihan untuk kendaraan mendekat) agar cooldown info tidak menghalangi peringatan kendaraan mendekat.
+7. Bila **Benda penghalang di jalur** diisi, benda terpilih yang diam di dalam zona selama **Lama benda diam sebelum peringatan** (bawaannya 10 detik) memicu **Jalur terhalang benda**. Selama benda itu masih di sana, peringatan diulang setiap **Jeda peringatan berkala benda penghalang** (bawaannya 300 detik). Detailnya ada di [Benda penghalang di jalur](#benda-penghalang-di-jalur).
+8. Saat pemasangan lewat wizard dashboard, sistem otomatis membuat **tiga aturan terpisah**: `Info` untuk masuk ke jalur bahaya, tingkat pilihan Anda untuk kendaraan mendekat, dan `Peringatan` untuk jalur terhalang benda. Dengan begitu cooldown satu jenis kejadian tidak menghalangi jenis lainnya.
 
 ## Jenis kejadian
 
@@ -31,8 +34,23 @@ Modul **Keselamatan Jalur Bahaya** membantu mencegah kecelakaan di lorong atau a
 | --- | --- | --- |
 | **Masuk ke jalur bahaya** | Info | Objek target berada di dalam zona jalur bahaya. |
 | **Kendaraan mendekati jalur bahaya** | Peringatan | Kendaraan bergerak terdeteksi mendekati zona jalur bahaya atau objek target di dalamnya. |
+| **Jalur terhalang benda** | Peringatan | Benda penghalang yang dipilih diam di dalam zona jalur bahaya melewati batas waktu. |
 
-Detail insiden menampilkan **Zona**, **Target** (jenis, nomor track, dan arah gerak atau `diam`), dan khusus **Kendaraan mendekati jalur bahaya** juga menampilkan **Kendaraan** (jenis, nomor track, dan arah gerak), **Estimasi tiba** (bila terdeteksi dari luar atau dari jauh), serta **Jarak relatif** (dalam kelipatan skala objek).
+Detail insiden menampilkan **Zona**, **Target** (jenis, nomor track, dan arah gerak atau `diam`), dan khusus **Kendaraan mendekati jalur bahaya** juga menampilkan **Kendaraan** (jenis, nomor track, dan arah gerak), **Estimasi tiba** (bila terdeteksi dari luar atau dari jauh), serta **Jarak relatif** (dalam kelipatan skala objek). Untuk **Jalur terhalang benda**, detail insiden menampilkan **Objek** (jenis benda), **Zona**, dan **Lama diam di jalur**.
+
+## Benda penghalang di jalur
+
+Pilih satu atau beberapa benda di **Benda penghalang di jalur**: `wood_pallet` (palet kayu), `cardboard_box` (kardus), `freight_container` (kontainer), `ladder` (tangga), atau `traffic_cone` (kerucut lalu lintas). Biarkan kosong bila jalur tidak perlu dipantau dari benda tertinggal.
+
+- Waktu tunggu dihitung sejak benda **diam** di dalam zona. Benda yang bergeser lebih dari sekitar 15% lebarnya dianggap berpindah, sehingga hitungannya mulai lagi.
+- Benda yang sedang dibawa forklift atau kendaraan lain (setidaknya separuh kotak benda berada di dalam kotak kendaraan) tidak dihitung. Setelah forklift menurunkan palet dan pergi, hitungan baru dimulai.
+- Bila benda sempat tertutup orang atau kendaraan yang lewat hingga 10 detik, modul tetap menganggapnya benda yang sama sehingga hitungan tidak mulai dari nol dan peringatan tidak terkirim dobel.
+- Selama benda masih menghalangi, peringatan diulang sesuai **Jeda peringatan berkala benda penghalang**. Isi `0` agar setiap benda hanya diperingatkan sekali.
+- Benda penghalang tidak ikut dihitung sebagai objek target, sehingga forklift yang mendekati palet untuk mengangkatnya tidak memicu **Kendaraan mendekati jalur bahaya**.
+
+<Note>
+Kamera yang memasang modul ini sebelum fitur benda penghalang tersedia belum memiliki aturan untuk **Jalur terhalang benda**. Tambahkan aturan baru dengan jenis kejadian tersebut lewat [Cara membuat aturan alarm](/aturan/cara-membuat-aturan-alarm). Pastikan cooldown aturan lebih pendek daripada jeda peringatan berkala agar pengulangan tidak tertahan.
+</Note>
 
 ## Yang perlu digambar
 
@@ -57,17 +75,23 @@ Minimal satu **Zona jalur bahaya** berupa poligon dengan minimal 3 titik sudut. 
 | **Kecepatan minimum kendaraan** | `0,15` | 0,02–3,0 | Kecepatan gerak minimum kendaraan (kelipatan ukuran kendaraan per detik) agar dianggap bergerak dan menyaring kendaraan parkir. |
 | **Durasi konfirmasi (detik)** | `0,4` | 0–5,0 | Lama kondisi masuk jalur atau kendaraan mendekat harus bertahan sebelum kejadian dikirim. |
 | **Abaikan pengemudi kendaraan** | Aktif (`true`) | Aktif / Nonaktif | Mengabaikan deteksi `person` yang duduk di dalam kabin kendaraan agar pengemudi tidak memicu informasi atau peringatan palsu. |
+| **Benda penghalang di jalur** | Kosong | `wood_pallet`, `cardboard_box`, `freight_container`, `ladder`, `traffic_cone` | Benda yang diberi peringatan bila tertinggal diam di jalur bahaya; kosong berarti tidak dipantau. |
+| **Lama benda diam sebelum peringatan (detik)** | `10` | 0–600 | Lama benda penghalang harus diam di jalur sebelum peringatan dikirim. |
+| **Jeda peringatan berkala benda penghalang (detik)** | `300` | 0–3600 | Selama benda masih menghalangi jalur, peringatan diulang setiap sekian detik; `0` berarti sekali per benda. |
 
 ## Tips
 
 - Gambar **Zona jalur bahaya** pas di jalur lintasan kendaraan agar kendaraan yang baru mengarah masuk dari luar zona dapat langsung memicu peringatan dini tanpa membuat seluruh ruangan berstatus bahaya.
 - Anda bisa memilih skenario kendaraan vs kendaraan (misalnya **Jenis kendaraan bergerak** diisi `forklift` dan `truck`, lalu **Objek target** diisi `truck`) untuk area bongkar muat.
 - Jika kamera dipasang tegak lurus dari atas dengan target `person`, periksa hasil deteksi di mode debug untuk memastikan pengemudi kabin terabaikan dengan baik.
+- Sebelum mengandalkan peringatan benda penghalang, aktifkan mode debug dan pastikan benda di jalur Anda terdeteksi. Label benda menampilkan hitungan `PENGHALANG <detik>/<batas> dtk`, lalu `JALUR TERHALANG <detik> dtk` setelah batas terlewati, atau `PENGHALANG DIBAWA KENDARAAN` saat sedang diangkut.
 
 ## Batasan
 
 - Peringatan kendaraan mendekat dihitung dari arah gerak dan skala piksel pada bidang gambar kamera; kamera bersudut sangat miring mungkin membutuhkan penyesuaian **Batas jarak dekat (skala objek)** per zona.
 - Kendaraan dan objek target harus terdeteksi dengan jelas dan tidak tertutup penuh oleh rak atau muatan tinggi.
+- Benda penghalang dihitung di dalam zona berdasarkan titik tengah sisi bawah kotaknya. Palet yang hanya menjorok sedikit ke jalur dari tepi zona belum tentu terhitung.
+- Forklift yang berhenti lama sambil membawa palet tidak dianggap jalur terhalang benda.
 
 ## Lihat juga
 
