@@ -45,6 +45,7 @@ Pilih satu atau beberapa benda di **Benda penghalang di jalur**: `wood_pallet` (
 - Waktu tunggu dihitung sejak benda **diam** di dalam zona. Benda yang bergeser lebih dari sekitar 15% lebarnya dianggap berpindah, sehingga hitungannya mulai lagi.
 - Benda yang sedang dibawa forklift atau kendaraan lain (setidaknya separuh kotak benda berada di dalam kotak kendaraan) tidak dihitung. Setelah forklift menurunkan palet dan pergi, hitungan baru dimulai.
 - Bila benda sempat tertutup orang atau kendaraan yang lewat hingga 10 detik, modul tetap menganggapnya benda yang sama sehingga hitungan tidak mulai dari nol dan peringatan tidak terkirim dobel.
+- Begitu benda diam sekitar 2 detik di jalur, badge timer langsung tampil di tengah area poligon pada video kamera. Timer menunjukkan lama benda yang paling lama diam terhadap **Lama benda diam sebelum peringatan**, lalu berubah merah begitu batas terlewati. Benda yang sedang dibawa kendaraan atau bergeser tidak memunculkan timer.
 - Selama benda masih menghalangi, peringatan diulang sesuai **Jeda peringatan berkala benda penghalang**. Isi `0` agar setiap benda hanya diperingatkan sekali.
 - Benda penghalang tidak ikut dihitung sebagai objek target, sehingga forklift yang mendekati palet untuk mengangkatnya tidak memicu **Kendaraan mendekati jalur bahaya**.
 
