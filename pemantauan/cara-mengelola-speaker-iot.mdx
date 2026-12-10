@@ -1,0 +1,113 @@
+---
+title: "Cara mengelola Speaker IoT"
+sidebarTitle: "Mengelola Speaker IoT"
+description: "Pasangkan perangkat Speaker IoT dengan kode hardware, tautkan ke kamera, atur suara peringatan per kejadian, buat suara AI atau unggah audio, dan pantau riwayat alarm."
+keywords: ["speaker", "speaker iot", "pairing", "suara peringatan", "tts", "unggah audio", "mode senyap", "koleksi suara"]
+---
+
+Halaman **Speaker IoT** (dibuka lewat menu **Speaker**) menghubungkan perangkat speaker fisik ke kamera di lokasi Anda agar peringatan suara berbunyi otomatis saat kamera mendeteksi kejadian. Satu speaker ditautkan ke satu kamera dan dapat melayani beberapa modul analitik yang terpasang di kamera tersebut.
+
+Seluruh komunikasi dengan speaker dan pembuatan suara AI berjalan lewat Konsol Admin melalui HTTPS menggunakan token perangkat, sehingga kredensial broker MQTT maupun kunci layanan suara tidak disimpan di server lokal.
+
+## Sebelum mulai
+
+- Server sudah dikonfigurasi dengan `JAGAIND_CLOUD_API_URL` dan lisensi perangkat sudah diaktivasi di halaman **Sistem** pada kartu **Lisensi Perangkat**. Lihat [Cara memeriksa kesehatan server](/admin/cara-memeriksa-kesehatan-server).
+- Izin akun Anda menentukan tindakan yang dapat dipakai:
+  - **Lihat speaker & riwayat alarm**: membuka menu **Speaker**, **Riwayat Alarm**, kartu **Speaker IoT Kamera Ini**, serta **Status Alarm Speaker** di detail insiden.
+  - **Uji suara & aktifkan mode senyap**: memakai tombol **Tes Bunyi**, **Tes**, dan kontrol **Senyapkan**.
+  - **Kelola pairing, grup & aturan speaker**: memasangkan dan melepas speaker, menautkan kamera, mengubah pengaturan dan grup, menambah atau mengubah peringatan suara, serta mengelola **Koleksi Suara**.
+
+## Memasangkan speaker baru
+
+<Steps>
+  <Step title="Aktifkan mode pairing di perangkat speaker">
+    Pastikan mode pairing speaker aktif (otomatis aktif 10 menit saat baru dinyalakan atau baru dilepas, atau tekan tombol `BOOT` / aktifkan lewat halaman lokal speaker di `http://<ip-speaker>/`). Catat kode hardware permanen 10 karakter pada stiker perangkat, layar OLED, atau halaman lokal tersebut.
+  </Step>
+  <Step title="Buka formulir pairing">
+    Pilih **Speaker** di menu kiri, lalu pilih **Pasangkan Speaker**.
+  </Step>
+  <Step title="Isi identitas speaker dan kamera terkait">
+    - **Kode Hardware Speaker**: masukkan 4–10 karakter alfanumerik tanpa tanda hubung (contoh `7K4M92P8Q3`).
+    - **Nama Speaker** dan **Lokasi (opsional)**.
+    - **Kamera Terkait (1 Kamera)**: pilih kamera yang akan dilayani speaker ini, atau pilih **Pilih nanti / belum ditautkan**.
+    - **Volume Awal** (`0`–`100%`) dan **Grup Speaker** bila sudah tersedia.
+  </Step>
+  <Step title="Simpan">
+    Pilih **Pasangkan Speaker** di bagian bawah dialog. Konsol Admin mendaftarkan perangkat dan menyinkronkannya ke lokasi Anda.
+  </Step>
+</Steps>
+
+## Mengatur kamera, volume, dan peringatan suara
+
+Setelah ada speaker terpasang, halaman **Speaker IoT** menampilkan ruang kerja 2 kolom: **Daftar Speaker** di kiri (lengkap dengan filter grup dan tombol **Grup** untuk **Kelola grup**) dan ringkasan speaker terpilih di kanan.
+
+### Menautkan kamera dan mengatur volume
+
+- Bila speaker berlabel **Perlu kamera**, pilih kamera pada bagian **Tautkan speaker ini ke 1 kamera terlebih dahulu**, lalu pilih **Tautkan kamera**. Memindahkan kamera hanya diizinkan bila speaker tidak sedang dipakai di aturan kamera sebelumnya.
+- Geser **Volume speaker** (`0`–`100%`) untuk mengatur volume perangkat secara langsung, dan pilih **Tes Bunyi** untuk mengirim uji bunyi ke speaker fisik.
+- Gunakan menu **Pengaturan** > **Ubah pengaturan** untuk mengganti nama, lokasi, kamera terkait, volume, atau grup; pilih **Detail teknis** untuk melihat ID perangkat, kode pairing, versi firmware, kekuatan sinyal, dan status cache suara di perangkat; pilih **Lepas** untuk melepas speaker dari lokasi.
+
+### Menambah peringatan suara per kejadian
+
+Daftar jenis kejadian diambil otomatis dari modul analitik yang sudah terpasang pada kamera tertaut.
+
+<Steps>
+  <Step title="Mulai tambah peringatan">
+    Di bawah bagian **Peringatan Suara Aktif**, pilih tombol **Tambah Peringatan**, atau pilih salah satu pintasan kejadian pada bilah **Belum ada suara peringatan untuk:**. Untuk modul Deteksi APD (K3), pilih **Tampilkan item APD lainnya (+N)** bila ingin mengatur item APD tambahan di luar wajib zona.
+  </Step>
+  <Step title="Ikuti panduan 3 langkah">
+    1. **Pilih Kejadian**: tentukan jenis kejadian yang akan dipasangi peringatan suara.
+    2. **Ucapan Speaker**: pilih suara dari katalog yang sudah ada, tulis kalimat suara AI baru, atau unggah berkas audio. Anda dapat memutar pratinjau di peramban sebelum melanjutkan.
+    3. **Jadwal & Tes**: atur jumlah pengulangan, nada pembuka (chime), jeda khusus, jam aktif (WIB), dan lakukan tes bila perlu, lalu pilih **Aktifkan Peringatan** (atau **Simpan Perubahan** saat mengubah aturan yang ada).
+  </Step>
+</Steps>
+
+Pada setiap kartu peringatan, Anda dapat mengaktifkan atau menjeda peringatan lewat sakelarnya, menekan **Dengar** untuk pratinjau di peramban (tanpa membunyikan speaker fisik), menekan **Tes** untuk membunyikan di speaker fisik, atau memilih **Ubah** maupun ikon hapus.
+
+Di bawah daftar peringatan tersedia pengaturan **Jeda standar antar-alarm (detik)** (berlaku untuk semua speaker) dan seksi lipat **Aturan Lanjutan & Grup** (**Tambah aturan lanjutan / grup**) untuk menggabungkan beberapa modul atau mengirim perintah ke grup speaker sekaligus.
+
+## Mengelola Koleksi Suara
+
+Pilih **Suara** di kanan atas halaman **Speaker IoT** untuk membuka **Koleksi Suara**. Katalog dipisahkan menjadi **Suara Kustom Site Ini** (dapat diubah dan dihapus) dan **Suara Bawaan Konsol Admin** (siap pakai dan dapat disalin).
+
+Di panel **Buat Suara Baru**:
+
+- **Tulis Teks AI**: isi **Judul Suara** (maksimal 150 karakter), pilih **Suara AI** dan **Gaya Pengucapan**, ketik **Kalimat yang Diucapkan** (maksimal 500 karakter), lalu pilih **Buat Suara**.
+- **Unggah File Audio**: pilih atau tarik berkas MP3, WAV, M4A, AAC, OGG, atau WebM (maksimal 5 MB dan durasi maksimal 30 detik), isi **Judul Suara** dan **Catatan / Deskripsi (Opsional)**, lalu pilih **Unggah Suara**.
+
+Pada daftar suara, pilih **Dengar pratinjau** untuk memutar suara di peramban. Untuk suara kustom, pilih **Ubah teks** / **Ubah** untuk memperbarui isi atau mengganti berkas audio, atau **Hapus** untuk menghapusnya permanen. Untuk suara bawaan Konsol Admin, pilih **Salin & Ubah** agar menjadi suara kustom milik lokasi Anda tanpa mengubah bawaan pusat.
+
+<Note>
+  Suara kustom yang masih dipakai oleh aturan peringatan tidak dapat dihapus sebelum Anda mengganti atau menonaktifkan suara tersebut pada aturan terkait.
+</Note>
+
+## Mode senyap, sinkronisasi, dan riwayat alarm
+
+- **Mode senyap**: pilih **Senyapkan** di kanan atas dan pilih durasi (**Senyapkan 1 jam**, **Senyapkan 4 jam**, atau **Senyapkan hingga dimatikan**) untuk menghentikan sementara seluruh bunyi alarm speaker di lokasi ini. Saat aktif, spanduk **Mode senyap aktif** tampil dengan tombol **Matikan senyap**.
+- **Sinkronkan manual**: pilih **Sinkronkan** di header untuk menarik ulang daftar speaker dan koleksi suara terbaru dari Konsol Admin. Pembaruan otomatis juga berjalan berkala.
+- **Riwayat alarm**: buka menu titik tiga (**Menu lainnya**) di kanan atas, lalu pilih **Riwayat alarm lengkap** (atau pilih lihat semua dari panel **Aktivitas Terakhir** speaker) untuk memantau status bunyi alarm (**Berhasil berbunyi**, **Terkirim**, **Menunggu respons**, **Gagal dikirim**, **Tidak ada respons**, atau **Tidak dibunyikan** beserta alasan peredamannya) dan memfilter berdasarkan speaker atau status.
+
+## Batasan
+
+- Satu perangkat Speaker IoT hanya dapat ditautkan ke satu kamera pada satu waktu.
+- Daftar kejadian otomatis pada kartu peringatan hanya berasal dari modul peringatan; modul statistik penghitung (seperti Penghitung Pengunjung atau Penghitung Barang & Produksi) tidak memunculkan kejadian alarm speaker.
+- Pembuatan suara AI, unggah berkas audio kustom, dan pairing speaker baru membutuhkan koneksi ke Konsol Admin serta lisensi perangkat yang aktif.
+
+## Masalah umum
+
+| Pesan atau gejala | Penyebab | Solusi |
+| --- | --- | --- |
+| Kode hardware speaker tersebut sudah terpasang pada speaker aktif lain. | Kode perangkat masih terdaftar pada speaker lain. | Lepas speaker lama terlebih dahulu atau periksa kode pada perangkat target. |
+| Kuota jumlah speaker untuk paket langganan site ini sudah penuh. | Batas speaker untuk site di Konsol Admin sudah tercapai. | Lepas speaker yang tidak dipakai atau naikkan kuota di Konsol Admin. |
+| Terlalu banyak percobaan pemasangan speaker. Tunggu sebentar lalu coba lagi. | Pembatasan laju permintaan pairing aktif di Konsol Admin. | Tunggu beberapa saat lalu ulangi proses pairing. |
+| Perangkat belum teraktivasi ke Konsol Admin. Aktifkan lisensi pada menu Sistem terlebih dahulu. | Lisensi Edge belum aktif atau `JAGAIND_CLOUD_API_URL` belum diatur. | Atur `JAGAIND_CLOUD_API_URL` dan aktivasi lisensi di halaman **Sistem**. |
+| Konsol Admin sedang tidak dapat dihubungi. Periksa koneksi lalu coba lagi. | Jaringan ke server Konsol Admin terputus atau layanan Konsol Admin sedang mati. | Periksa koneksi internet/LAN dari server Core ke Konsol Admin, lalu coba **Sinkronkan**. |
+| Suara sedang digunakan | Suara kustom masih dipakai oleh satu atau beberapa aturan speaker. | Buka aturan terkait dan pilih suara lain atau hapus aturan tersebut sebelum menghapus klip suara. |
+
+## Lihat juga
+
+- [Cara memeriksa kesehatan server](/admin/cara-memeriksa-kesehatan-server)
+- [Konfigurasi server](/admin/konfigurasi-server)
+- [Peran dan izin](/akun/peran-dan-izin)
+- [Cara mengubah dan menghapus kamera](/kamera/cara-mengubah-dan-menghapus-kamera)
+- [Cara melihat riwayat insiden](/pemantauan/cara-melihat-riwayat-insiden)
