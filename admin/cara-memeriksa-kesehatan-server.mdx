@@ -45,6 +45,17 @@ Halaman ini berisi:
 - **GPU**: utilisasi, VRAM, suhu, dan daya setiap GPU NVIDIA. Bila tidak ada GPU, tertulis "Tidak ada GPU NVIDIA terdeteksi".
 - **Spesifikasi**: hostname, sistem operasi, CPU, RAM, GPU, dan volume penyimpanan bukti.
 - **Proses**: memori Core dan AI Worker, FPS inferensi, dan status worker.
+- **Lisensi Perangkat**: status lisensi perangkat dan koneksi ke Konsol Admin.
+
+### Lisensi perangkat
+
+Kartu **Lisensi Perangkat** menampilkan status aktivasi dan masa berlaku lisensi perangkat Anda:
+
+- Lencana status lisensi (**Belum Teraktivasi**, **Aktif**, **Hampir Habis**, **Masa Tenggang**, **Kedaluwarsa**, **Dicabut**, atau **Tidak Valid**), status koneksi Konsol Admin (**Terhubung ke Konsol Admin**, **Konsol Admin belum teraktivasi**, **URL Konsol Admin belum diatur**, atau **Konsol Admin tidak terjangkau**), serta mode penegakan (**Penegakan aktif** atau **Mode pantau (longgar)**).
+- Rincian **Hardware ID**, **Kode Aktivasi** tersamarkan, **Tenant / Site**, **Batas Kamera**, **Berlaku Hingga**, **Akhir Masa Tenggang**, **Heartbeat Terakhir**, serta daftar **Modul berlisensi** bila tersedia.
+- Pengguna dengan izin **Kelola pengaturan operasional** dapat memilih **Cek Status** untuk menyinkronkan ulang status lisensi dari Konsol Admin, atau memilih **Aktivasi** (maupun **Ganti Kode**) untuk memasukkan **Kode Aktivasi** 16 karakter (`XXXX-XXXX-XXXX-XXXX`) dan **Nama Perangkat (opsional)**.
+
+Bila `JAGAIND_LICENSE_LOCK_ENABLED` aktif dan perangkat belum teraktivasi atau lisensinya tidak mengizinkan operasi (kedaluwarsa, dicabut, atau tidak valid), dashboard menampilkan layar penuh **Aktivasi Lisensi Jagaind Edge** atau **Lisensi Perangkat Terkunci**. Pada layar ini, admin dapat menyalin **Hardware ID Perangkat**, memilih **Cek Ulang Status**, atau memasukkan **Kode Aktivasi** / **Kode Aktivasi Baru**. Pengguna tanpa izin **Kelola pengaturan operasional** melihat keterangan untuk menghubungi administrator dan dapat memilih **Keluar**.
 
 ### Arti warna
 
@@ -80,4 +91,5 @@ Alamat `http://<alamat-server>:8080/healthz` dapat dibuka tanpa login, sehingga 
 ## Lihat juga
 
 - [Konfigurasi server](/admin/konfigurasi-server)
+- [Cara mengelola Speaker IoT](/pemantauan/cara-mengelola-speaker-iot)
 - [Cara mengatasi insiden tidak muncul](/bantuan/cara-mengatasi-insiden-tidak-muncul)
