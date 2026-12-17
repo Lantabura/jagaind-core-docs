@@ -45,6 +45,8 @@ Halaman ini berisi:
 - **GPU**: utilisasi, VRAM, suhu, dan daya setiap GPU NVIDIA. Bila tidak ada GPU, tertulis "Tidak ada GPU NVIDIA terdeteksi".
 - **Spesifikasi**: hostname, sistem operasi, CPU, RAM, GPU, dan volume penyimpanan bukti.
 - **Proses**: memori Core dan AI Worker, FPS inferensi, dan status worker.
+
+Bila `JAGAIND_WORKER_SHARDS` lebih dari `1`, memori dan FPS inferensi AI Worker adalah jumlah seluruh proses shard. Log `docker logs jagaind-ai-worker` memberi awalan `[shard N]` pada baris dari setiap shard. Bila satu shard tidak menjawab pemeriksaan kesehatan, pesan galatnya menyebut shard tersebut.
 - **Lisensi Perangkat**: status lisensi perangkat dan koneksi ke Konsol Admin.
 
 ### Lisensi perangkat
