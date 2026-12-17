@@ -51,6 +51,8 @@ Di kartu **WhatsApp** pada tab **Notifikasi**:
 
 Kartu **Terikat deployment** tertutup secara bawaan. Pilih **Tampilkan nilai** untuk melihat nilai `.env` yang dibaca sebelum dashboard tersedia atau dipakai proses lain, misalnya `PORT`, `EVIDENCE_STORAGE_PATH`, `WHEP_NAT_IPS`, dan `INFERENCE_BACKEND`. Nilai ini **tidak dapat diubah** dari dashboard; ubah di `.env` atau `docker-compose.yml` lalu mulai ulang Core (dan AI Worker untuk nilai inferensi).
 
+Baris `JAGAIND_WORKER_SHARDS` menampilkan jumlah proses AI Worker yang berjalan paralel, misalnya `1 proses` atau `4 shard`. Nilai yang tampil adalah isi `.env` saat Core terakhir dimulai. Setelah mengubahnya, mulai ulang AI Worker agar jumlah proses berubah, lalu mulai ulang Core agar nilai di kartu ini ikut diperbarui. Lihat [Konfigurasi server](/admin/konfigurasi-server).
+
 ## Kapan berlaku
 
 | Kebijakan | Kapan berlaku |
