@@ -1,0 +1,62 @@
+---
+title: "Deteksi Api & Asap"
+description: "Tandai api atau asap yang muncul di area pantauan, dengan waktu konfirmasi untuk menyaring kilatan dan lampu berkedip."
+keywords: ["deteksi api", "deteksi asap", "fire smoke", "kebakaran", "asap", "api", "zona"]
+---
+
+Modul **Deteksi Api & Asap** menandai api atau asap yang terlihat di area pantauan.
+
+**Cocok untuk:**
+
+- Gudang bahan mudah terbakar
+- Dapur, ruang mesin, dan ruang genset
+- Area las atau pengecatan
+- Tempat parkir dan area pembuangan sampah
+
+## Cara kerja
+
+1. Anda menandai satu atau beberapa zona pantauan di video.
+2. Anda memilih jenis bahaya yang diawasi: api, asap, atau keduanya.
+3. Api atau asap harus terlihat terus-menerus di dalam zona selama **Durasi deteksi minimum (detik)** sebelum modul mencatat kejadian.
+4. Selama durasi itu, api atau asap harus terlihat di sedikitnya 75% pengamatan. Lampu hazard atau kilatan yang berkedip tidak memenuhi syarat ini, sehingga tidak memicu alarm.
+5. Bila api atau asap masih menyala, modul melapor lagi setiap **Jeda pengulangan kejadian (detik)**. Kejadian dianggap padam setelah api atau asap tidak terlihat selama beberapa detik.
+
+Api dan asap dinilai terpisah: satu zona dapat mencatat kejadian api dan kejadian asap sekaligus. Api atau asap dianggap berada di dalam zona bila sebagian kotaknya masuk ke zona, tidak harus seluruhnya.
+
+## Jenis kejadian
+
+| Kejadian | Arti |
+| --- | --- |
+| **Api terdeteksi** | Api terlihat di dalam zona selama durasi konfirmasi. |
+| **Asap terdeteksi** | Asap terlihat di dalam zona selama durasi konfirmasi. |
+
+## Yang perlu digambar
+
+Minimal satu **zona** berupa poligon dengan minimal 3 titik. Setiap zona dapat punya **Durasi konfirmasi (detik)** sendiri. Bila dikosongkan, zona memakai durasi modul.
+
+## Pengaturan
+
+| Pengaturan | Bawaan | Pilihan | Penjelasan |
+| --- | --- | --- | --- |
+| **Jenis objek** | `fire`, `smoke` | `fire`, `smoke` | Jenis bahaya yang diawasi di dalam zona. |
+| **Durasi deteksi minimum (detik)** | 5 | 0–60 | Lama api atau asap harus terlihat sebelum dicatat. Nilai 0 berarti langsung dicatat tanpa penyaring kedipan. |
+| **Keyakinan minimum deteksi** | 0,4 | 0,25–0,95 | Deteksi dengan keyakinan di bawah nilai ini diabaikan. |
+| **Jeda pengulangan kejadian (detik)** | 60 | 0–3600 | Jarak laporan ulang selama api atau asap masih menyala. Nilai 0 berarti sekali per kejadian sampai padam. |
+
+## Tips
+
+- Naikkan **Durasi deteksi minimum (detik)** bila area sering terkena lampu kendaraan atau pantulan cahaya.
+- Gunakan [Ignore Zone](/kamera/cara-membuat-ignore-zone) untuk cerobong atau tungku yang memang mengeluarkan api atau asap.
+- Pastikan [aturan alarm](/aturan/cara-membuat-aturan-alarm) memilih jenis kejadian **Api terdeteksi**, **Asap terdeteksi**, atau keduanya.
+
+## Batasan
+
+- Modul hanya melihat api atau asap yang tampak di gambar kamera. Api di balik penghalang atau di luar sudut pandang kamera tidak terdeteksi.
+- Asap tipis, kabut, atau uap dapat sulit dibedakan. Uji modul di lokasi sebelum mengandalkannya.
+- Modul ini membantu pengawasan dan tidak menggantikan detektor asap atau sistem pemadam kebakaran.
+
+## Lihat juga
+
+- [Cara memasang modul](/modul/cara-memasang-modul)
+- [Cara membuat aturan alarm](/aturan/cara-membuat-aturan-alarm)
+- [Katalog Modul](/modul/katalog-modul)
