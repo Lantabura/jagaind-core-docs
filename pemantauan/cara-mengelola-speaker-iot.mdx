@@ -2,10 +2,17 @@
 title: "Cara mengelola Speaker IoT"
 sidebarTitle: "Mengelola Speaker IoT"
 description: "Pasangkan perangkat Speaker IoT dengan kode hardware, tautkan ke kamera, atur suara peringatan per kejadian, buat suara AI atau unggah audio, dan pantau riwayat alarm."
-keywords: ["speaker", "speaker iot", "pairing", "suara peringatan", "tts", "unggah audio", "mode senyap", "koleksi suara"]
+keywords: ["speaker", "speaker iot", "supervisor", "nama kamera", "pairing", "suara peringatan", "tts", "unggah audio", "mode senyap", "koleksi suara"]
 ---
 
-Halaman **Speaker IoT** (dibuka lewat menu **Speaker**) menghubungkan perangkat speaker fisik ke kamera di lokasi Anda agar peringatan suara berbunyi otomatis saat kamera mendeteksi kejadian. Satu speaker ditautkan ke satu kamera dan dapat melayani beberapa modul analitik yang terpasang di kamera tersebut.
+Halaman **Speaker IoT** (dibuka lewat menu **Speaker**) menghubungkan perangkat speaker fisik ke kamera di lokasi Anda agar peringatan suara berbunyi otomatis saat kamera mendeteksi kejadian. Satu speaker dapat melayani satu kamera atau banyak kamera, beserta semua modul analitik yang terpasang di kamera tersebut.
+
+Dua pola pemasangan yang umum:
+
+- **Speaker di lokasi**: tautkan ke kamera di dekatnya agar orang di area itu langsung mendengar peringatan.
+- **Speaker di ruang supervisor**: tautkan ke semua kamera yang diawasi supervisor. Speaker menyebut nama kamera setelah setiap peringatan, sehingga supervisor tahu lokasi kejadiannya.
+
+Satu kamera dapat ditautkan ke beberapa speaker. Insiden di kamera itu membunyikan speaker di lokasi sekaligus speaker supervisor.
 
 Seluruh komunikasi dengan speaker dan pembuatan suara AI berjalan lewat Konsol Admin melalui HTTPS menggunakan token perangkat, sehingga kredensial broker MQTT maupun kunci layanan suara tidak disimpan di server lokal.
 
@@ -29,7 +36,8 @@ Seluruh komunikasi dengan speaker dan pembuatan suara AI berjalan lewat Konsol A
   <Step title="Isi identitas speaker dan kamera terkait">
     - **Kode Hardware Speaker**: masukkan 4–10 karakter alfanumerik tanpa tanda hubung (contoh `7K4M92P8Q3`).
     - **Nama Speaker** dan **Lokasi (opsional)**.
-    - **Kamera Terkait (1 Kamera)**: pilih kamera yang akan dilayani speaker ini, atau pilih **Pilih nanti / belum ditautkan**.
+    - **Kamera yang Dilayani**: centang satu atau beberapa kamera, atau pilih **Pilih semua kamera**. Bagian ini boleh diisi nanti.
+    - **Sebut nama kamera**: menyala otomatis saat Anda memilih lebih dari satu kamera. Lihat [Menyebut nama kamera](#menyebut-nama-kamera).
     - **Volume Awal** (`0`–`100%`) dan **Grup Speaker** bila sudah tersedia.
   </Step>
   <Step title="Simpan">
@@ -43,13 +51,30 @@ Setelah ada speaker terpasang, halaman **Speaker IoT** menampilkan ruang kerja 2
 
 ### Menautkan kamera dan mengatur volume
 
-- Bila speaker berlabel **Perlu kamera**, pilih kamera pada bagian **Tautkan speaker ini ke 1 kamera terlebih dahulu**, lalu pilih **Tautkan kamera**. Memindahkan kamera hanya diizinkan bila speaker tidak sedang dipakai di aturan kamera sebelumnya.
+- Bila speaker berlabel **Perlu kamera**, centang kamera pada bagian **Tautkan speaker ini ke kamera terlebih dahulu**, lalu pilih **Tautkan kamera**.
+- Untuk menambah atau melepas kamera, buka **Pengaturan** > **Ubah pengaturan** dan ubah centang pada **Kamera yang Dilayani**. Kamera yang ditambahkan langsung memakai peringatan suara yang sudah ada. Kamera tidak dapat dilepas selama masih ada aturan khusus kamera itu untuk speaker ini.
 - Geser **Volume speaker** (`0`–`100%`) untuk mengatur volume perangkat secara langsung, dan pilih **Tes Bunyi** untuk mengirim uji bunyi ke speaker fisik.
-- Gunakan menu **Pengaturan** > **Ubah pengaturan** untuk mengganti nama, lokasi, kamera terkait, volume, atau grup; pilih **Detail teknis** untuk melihat ID perangkat, kode pairing, versi firmware, kekuatan sinyal, dan status cache suara di perangkat; pilih **Lepas** untuk melepas speaker dari lokasi.
+- Gunakan menu **Pengaturan** > **Ubah pengaturan** untuk mengganti nama, lokasi, kamera yang dilayani, volume, atau grup; pilih **Detail teknis** untuk melihat ID perangkat, kode pairing, versi firmware, kekuatan sinyal, dan status cache suara di perangkat; pilih **Lepas** untuk melepas speaker dari lokasi.
+
+### Menyebut nama kamera
+
+Bila **Sebut nama kamera** aktif, speaker mengucapkan nama kamera setelah suara peringatan, misalnya "Ada pelanggaran APD" lalu "Kamera Gudang 2".
+
+Suara nama kamera dibuat otomatis untuk setiap kamera yang dilayani dan diperbarui saat nama kamera diubah. Statusnya tampil di bagian **Ucapan nama kamera**: **Siap**, **Sedang disiapkan**, atau **Gagal dibuat**.
+
+- Pilih **Dengar** untuk memutar ucapan di peramban.
+- Pilih **Ubah** bila nama kamera terdengar kurang jelas, ketik ucapannya (maksimal 120 karakter), lalu pilih **Simpan**. Kosongkan isian untuk kembali memakai nama kamera. Ucapan ini berlaku di semua speaker yang melayani kamera tersebut.
+- Pilih **Coba lagi** bila statusnya **Gagal dibuat**. Sistem juga mencoba ulang sendiri secara berkala.
+
+Peringatan tetap berbunyi tanpa nama kamera bila suaranya belum siap.
+
+<Note>
+  Penyebutan nama kamera membutuhkan firmware speaker versi 1.4.0 atau lebih baru. Versi firmware tampil di **Pengaturan** > **Detail teknis**, dan halaman speaker memberi tahu bila versinya belum cukup.
+</Note>
 
 ### Menambah peringatan suara per kejadian
 
-Daftar jenis kejadian diambil otomatis dari modul analitik yang sudah terpasang pada kamera tertaut.
+Daftar jenis kejadian diambil otomatis dari modul analitik yang terpasang di semua kamera yang dilayani speaker. Satu peringatan berlaku untuk semua kamera tersebut; kartunya menampilkan kamera mana saja yang memasang modulnya.
 
 <Steps>
   <Step title="Mulai tambah peringatan">
@@ -64,7 +89,25 @@ Daftar jenis kejadian diambil otomatis dari modul analitik yang sudah terpasang 
 
 Pada setiap kartu peringatan, Anda dapat mengaktifkan atau menjeda peringatan lewat sakelarnya, menekan **Dengar** untuk pratinjau di peramban (tanpa membunyikan speaker fisik), menekan **Tes** untuk membunyikan di speaker fisik, atau memilih **Ubah** maupun ikon hapus.
 
-Di bawah daftar peringatan tersedia pengaturan **Jeda standar antar-alarm (detik)** (berlaku untuk semua speaker) dan seksi lipat **Aturan Lanjutan & Grup** (**Tambah aturan lanjutan / grup**) untuk menggabungkan beberapa modul atau mengirim perintah ke grup speaker sekaligus.
+Di bawah daftar peringatan tersedia pengaturan **Jeda standar antar-alarm (detik)** (berlaku untuk semua speaker) dan seksi lipat **Aturan Lanjutan & Grup** (**Tambah aturan lanjutan / grup**) untuk menggabungkan beberapa modul, mengirim ke grup speaker, atau memberi suara khusus pada kamera tertentu.
+
+Jeda dihitung terpisah untuk setiap kamera, sehingga peringatan dari satu kamera tidak menahan peringatan dari kamera lain.
+
+### Memberi suara khusus pada kamera tertentu
+
+<Steps>
+  <Step title="Buka aturan lanjutan">
+    Pada speaker terpilih, pilih **Tambah aturan lanjutan / grup**.
+  </Step>
+  <Step title="Pilih kamera sumber">
+    Ubah **Kamera Sumber** dari **Semua kamera yang dilayani speaker tujuan** menjadi **Kamera tertentu saja**, lalu centang kameranya.
+  </Step>
+  <Step title="Lengkapi dan simpan">
+    Pilih modul, jenis kejadian, klip audio, dan target speaker, lalu pilih **Simpan Aturan**.
+  </Step>
+</Steps>
+
+Untuk kejadian yang sama, aturan kamera tertentu dipakai menggantikan aturan semua kamera, jadi speaker tidak berbunyi dua kali. Menghapus kamera juga menghapus aturan yang khusus untuk kamera itu.
 
 ## Mengelola Koleksi Suara
 
@@ -89,7 +132,7 @@ Pada daftar suara, pilih **Dengar pratinjau** untuk memutar suara di peramban. U
 
 ## Batasan
 
-- Satu perangkat Speaker IoT hanya dapat ditautkan ke satu kamera pada satu waktu.
+- Satu speaker memutar peringatan satu per satu. Mulai firmware 1.4.0, speaker menampung hingga 8 peringatan bersamaan dan melewati peringatan yang sudah menunggu lebih dari 2 menit. Firmware sebelumnya hanya menampung 3.
 - Daftar kejadian otomatis pada kartu peringatan hanya berasal dari modul peringatan; modul statistik penghitung (seperti Penghitung Pengunjung atau Penghitung Barang & Produksi) tidak memunculkan kejadian alarm speaker.
 - Pembuatan suara AI, unggah berkas audio kustom, dan pairing speaker baru membutuhkan koneksi ke Konsol Admin serta lisensi perangkat yang aktif.
 
@@ -102,6 +145,8 @@ Pada daftar suara, pilih **Dengar pratinjau** untuk memutar suara di peramban. U
 | Terlalu banyak percobaan pemasangan speaker. Tunggu sebentar lalu coba lagi. | Pembatasan laju permintaan pairing aktif di Konsol Admin. | Tunggu beberapa saat lalu ulangi proses pairing. |
 | Perangkat belum teraktivasi ke Konsol Admin. Aktifkan lisensi pada menu Sistem terlebih dahulu. | Lisensi Edge belum aktif atau `JAGAIND_CLOUD_API_URL` belum diatur. | Atur `JAGAIND_CLOUD_API_URL` dan aktivasi lisensi di halaman **Sistem**. |
 | Konsol Admin sedang tidak dapat dihubungi. Periksa koneksi lalu coba lagi. | Jaringan ke server Konsol Admin terputus atau layanan Konsol Admin sedang mati. | Periksa koneksi internet/LAN dari server Core ke Konsol Admin, lalu coba **Sinkronkan**. |
+| Firmware speaker ini (v1.3.1) belum bisa menyebut nama kamera. | Firmware speaker lebih lama dari 1.4.0. | Perbarui firmware lewat halaman lokal speaker di `http://<ip-speaker>/`. |
+| Ucapan nama kamera berstatus **Gagal dibuat** | Layanan suara AI di Konsol Admin sedang tidak tersedia atau kuotanya habis. | Baca pesan di bawah nama kamera, lalu pilih **Coba lagi** setelah penyebabnya teratasi. |
 | Suara sedang digunakan | Suara kustom masih dipakai oleh satu atau beberapa aturan speaker. | Buka aturan terkait dan pilih suara lain atau hapus aturan tersebut sebelum menghapus klip suara. |
 
 ## Lihat juga
