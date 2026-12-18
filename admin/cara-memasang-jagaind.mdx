@@ -76,6 +76,14 @@ Halaman ini untuk admin atau teknisi yang memasang JagaInd di server lokal. Cara
     </CodeGroup>
 
     Docker Compose menjalankan database PostgreSQL, migrasi skema, Core, dan AI Worker.
+
+    Di server GPU NVIDIA, Anda juga bisa memindahkan pembongkaran video kamera dari CPU ke GPU. CPU yang dipakai Core turun, terutama untuk kamera beresolusi tinggi. Tambahkan berkas `deploy/docker-compose.nvdec.yml`:
+
+    ```bash GPU NVIDIA + decode video di GPU
+    docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.nvdec.yml --project-directory . --profile gpu up -d --build
+    ```
+
+    Berkas ini memberi Core akses ke GPU dan menyetel `JAGAIND_DECODE_HWACCEL=cuda`. Saat start, log Core menampilkan `[Decode] Decode video jalur AI memakai GPU (cuda).` Bila GPU tidak dapat dipakai, Core tetap berjalan dengan decode CPU dan mencatat penyebabnya di baris log `[Decode]`.
   </Step>
   <Step title="Periksa status">
     ```bash
@@ -116,6 +124,7 @@ Perubahan pada `.env` baru berlaku setelah layanan dimulai ulang.
 | --- | --- | --- |
 | `no configuration file provided: not found` | `docker compose` dijalankan tanpa `-f deploy/docker-compose.yml --project-directory .` dari akar repositori. | Gunakan perintah lengkap seperti di halaman ini. |
 | `could not select device driver "" with capabilities: [[gpu]]` | Profil GPU dipakai di server tanpa driver NVIDIA atau NVIDIA Container Toolkit. | Pasang toolkit, atau gunakan `--profile cpu`. |
+| Log Core: `[Decode] JAGAIND_DECODE_HWACCEL=cuda tidak dapat dipakai, kembali ke CPU` | Core tidak mendapat akses GPU, misalnya overlay `deploy/docker-compose.nvdec.yml` tidak disertakan atau NVIDIA Container Toolkit belum terpasang. | Sertakan overlay di perintah `docker compose`, atau pasang toolkit. Kamera tetap berjalan dengan decode CPU. |
 | AI Worker gagal memuat `model.onnx` | Model belum diekspor. | Jalankan `make export-model`, atau setel `INFERENCE_BACKEND=mock` untuk percobaan. |
 | Video di dashboard hitam | `WHEP_NAT_IPS` tidak berisi IP yang dapat dijangkau peramban, atau port UDP tertutup. | Lihat [Cara mengatasi video tidak tampil](/bantuan/cara-mengatasi-video-tidak-tampil). |
 | Core tidak mau berjalan dan log menyebut nama variabel | Nilai variabel di `.env` tidak valid. | Perbaiki variabel yang disebutkan. |

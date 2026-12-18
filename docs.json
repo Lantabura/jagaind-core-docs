@@ -75,10 +75,13 @@
               "modul/keselamatan-jalur-bahaya",
               "modul/deteksi-apd",
               "modul/penyusupan-zona",
+              "modul/akses-tanpa-izin",
               "modul/kepadatan-berlebih",
               "modul/penghitung-pengunjung",
+              "modul/penghitung-barang-dan-produksi",
               "modul/perundungan-fisik",
-              "modul/deteksi-jatuh"
+              "modul/deteksi-jatuh",
+              "modul/deteksi-api-dan-asap"
             ]
           },
           {

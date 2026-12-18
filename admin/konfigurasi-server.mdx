@@ -53,6 +53,8 @@ Variabel ini hanya membuat admin bila belum ada. Mengubahnya tidak mengganti kat
 | Variabel | Bawaan | Penjelasan |
 | --- | --- | --- |
 | `INFERENCE_BACKEND` | – | `gpu` (NVIDIA), `cpu`, `coreml` (Apple Silicon), atau `mock` (deteksi sintetis tanpa model). Hanya tampil baca-saja di **Pengaturan** > **Operasional**; ubah di `.env` lalu restart Core dan AI Worker. |
+| `JAGAIND_DECODE_HWACCEL` | – | Tempat video kamera dibongkar sebelum dianalisis. Kosong berarti CPU. `cuda` berarti GPU NVIDIA dan butuh akses GPU untuk Core, misalnya lewat `deploy/docker-compose.nvdec.yml`. Bila GPU tidak dapat dipakai saat start, Core kembali ke CPU. Nilai lain membuat Core menolak start. |
+| `JAGAIND_WORKER_SHARDS` | `1` | Jumlah proses AI Worker yang berjalan paralel. `1` berarti satu proses. Nilai lebih dari `1` membagi kamera ke beberapa proses sehingga AI Worker memakai beberapa core CPU dan menangani lebih banyak kamera. Setiap proses memuat modelnya sendiri dan menambah sekitar 0,9 GB memori GPU. Isi tidak lebih dari jumlah kamera, dan sisakan core CPU untuk Core. Ubah di `.env`, lalu restart AI Worker. |
 | `JAGAIND_MAX_MODULES_PER_CAMERA` | `0` | Di-seed sekali. Jumlah maksimal modul aktif bersamaan di satu kamera. `0` berarti tanpa batas. Batas hanya memblokir aktivasi baru; modul yang sudah aktif tetap berjalan. Setelah seed, ubah dari **Pengaturan** > **Operasional**. |
 
 ## Penyimpanan dan retensi

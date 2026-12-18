@@ -1,0 +1,76 @@
+---
+title: "Akses Tanpa Izin"
+description: "Tandai orang tanpa atribut karyawan yang masuk lewat pintu atau berada di area terbatas, sekaligus hitung orang masuk dan keluar."
+keywords: ["akses tanpa izin", "unauthorized access", "tamu", "vendor", "wearpack", "rompi", "area terbatas", "pintu"]
+---
+
+Modul **Akses Tanpa Izin** menandai tamu, vendor, atau orang luar yang masuk tanpa atribut karyawan, seperti wearpack atau rompi. Modul ini juga menghitung orang masuk, keluar, dan jumlah orang di area.
+
+**Cocok untuk:**
+
+- Pintu produksi atau gudang yang hanya untuk karyawan
+- Ruang panel, ruang server, atau area bahan berbahaya
+- Area pabrik yang mewajibkan seragam kerja
+
+## Cara kerja
+
+**Lewat pintu (Tripwire):**
+
+1. Anda menggambar garis di pintu. Panah menandai arah masuk.
+2. Setiap orang yang melintas dihitung masuk atau keluar.
+3. Saat orang masuk, modul memeriksa atribut yang dipakainya selama **Waktu verifikasi di pintu (detik)**.
+4. Bila atribut karyawan tidak terlihat sampai waktu itu habis, modul mencatat kejadian **Masuk tanpa atribut karyawan**.
+
+**Di area terbatas:**
+
+1. Anda menggambar area yang hanya boleh dimasuki karyawan.
+2. Bila orang tanpa atribut karyawan berada di area itu selama **Durasi minimum di area (detik)**, modul mencatat kejadian **Berada di area terbatas tanpa atribut karyawan**.
+3. Bila orang itu masih di sana, modul melapor lagi setiap **Jeda pengulangan peringatan di area (detik)**.
+
+**Hari aktif peringatan** dan jam peringatan hanya membatasi kapan kejadian dicatat. Hitungan masuk, keluar, dan jumlah orang di area tetap berjalan sepanjang waktu.
+
+## Jenis kejadian
+
+| Kejadian | Arti |
+| --- | --- |
+| **Masuk tanpa atribut karyawan** | Orang masuk lewat pintu tanpa atribut karyawan yang diwajibkan. |
+| **Berada di area terbatas tanpa atribut karyawan** | Orang tanpa atribut karyawan berada di area terbatas melewati durasi minimum. |
+
+## Yang perlu digambar
+
+Minimal satu **Tripwire pintu** atau satu **Area terbatas**. Anda dapat memakai keduanya sekaligus.
+
+## Pengaturan
+
+| Pengaturan | Bawaan | Pilihan | Penjelasan |
+| --- | --- | --- | --- |
+| **Atribut karyawan yang diizinkan** | `wearpack`, `vest` | `wearpack`, `vest`, `helmet`, `welding_helmet`, `goggles`, `gloves`, `boots` | Pakaian atau APD penanda karyawan resmi. |
+| **Aturan pencocokan atribut** | `any` | `any`, `all` | `any`: cukup salah satu atribut. `all`: wajib memakai semuanya. |
+| **Waktu verifikasi di pintu (detik)** | 1,5 | 0–10 | Waktu memastikan atribut terlihat setelah orang melintasi pintu. |
+| **Durasi minimum di area (detik)** | 2 | 0–30 | Lama orang tanpa atribut berada di area sebelum dicatat. |
+| **Ambang keyakinan deteksi atribut** | 0,35 | 0,1–0,95 | Batas keyakinan agar atribut dianggap terlihat. |
+| **Jeda pengulangan peringatan di area (detik)** | 60 | 0–3600 | Jarak laporan ulang selama orang masih di area. Nilai 0 berarti sekali per kehadiran. |
+| **Hari aktif peringatan** | Kosong (setiap hari) | Senin–Minggu | Hari kejadian dicatat. |
+| **Jam mulai peringatan** / **Jam selesai peringatan** | 0 / 0 (24 jam) | 0–23 | Jam lokal. Bisa melewati tengah malam, misalnya 22 sampai 6. |
+
+## Statistik
+
+Halaman modul memiliki tab **Statistik** dengan grafik **Lalu Lintas Pintu** (masuk, keluar, karyawan masuk, dan tanpa izin masuk) serta **Jumlah Orang di Area**. Jumlah orang di dalam dihitung ulang setiap pukul 00.00.
+
+## Tips
+
+- Pasang kamera cukup dekat dengan pintu agar seragam atau rompi terlihat jelas.
+- Naikkan **Waktu verifikasi di pintu (detik)** bila atribut sering baru terlihat setelah orang melangkah lebih jauh.
+- Pastikan [aturan alarm](/aturan/cara-membuat-aturan-alarm) memilih jenis kejadian modul ini.
+
+## Batasan
+
+- Modul menilai atribut yang terlihat, bukan identitas orang. Orang luar yang memakai seragam karyawan dianggap karyawan.
+- Atribut yang tertutup barang bawaan atau orang lain dapat membuat karyawan tercatat tanpa izin.
+- Posisi orang dinilai dari titik kakinya.
+
+## Lihat juga
+
+- [Cara memasang modul](/modul/cara-memasang-modul)
+- [Deteksi APD (K3)](/modul/deteksi-apd)
+- [Katalog Modul](/modul/katalog-modul)

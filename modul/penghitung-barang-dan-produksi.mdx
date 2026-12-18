@@ -1,0 +1,71 @@
+---
+title: "Penghitung Barang & Produksi"
+description: "Hitung barang yang melintas di ujung konveyor atau pintu gudang secara otomatis, lengkap dengan laporan per shift kerja."
+keywords: ["penghitung barang", "goods counting", "produksi", "konveyor", "gudang", "kardus", "shift"]
+---
+
+Modul **Penghitung Barang & Produksi** menghitung barang yang melintasi garis, misalnya di ujung konveyor atau pintu gudang. Modul ini termasuk modul statistik: modul hanya menghasilkan angka dan grafik, dan tidak membuat insiden.
+
+**Cocok untuk:**
+
+- Menghitung hasil produksi di ujung konveyor
+- Menghitung barang keluar-masuk gudang
+- Membandingkan hasil antar shift kerja
+
+## Cara kerja
+
+1. Anda menggambar garis hitung melintang konveyor atau pintu. Panah **MASUK** menandai arah hitungan utama.
+2. Anda memilih cara mengenali barang:
+   - **Deteksi visual otomatis (tanpa model)**: modul mengenali barang yang bergerak dari kamera tampak atas.
+   - **Objek yang dideteksi** berupa kardus (`cardboard_box`): modul memakai model AI yang sudah dilatih mengenali kardus.
+3. Barang harus terlihat beberapa frame berturut-turut sebelum perlintasannya dihitung.
+4. Barang yang searah panah dihitung **Searah panah**, sedangkan yang berlawanan dihitung **Arah balik**.
+
+## Yang perlu digambar
+
+- Minimal satu **garis hitung**.
+- **Area pantau** (opsional) di sekitar sabuk konveyor atau tumpukan barang, agar gerakan di luar area tidak ikut terhitung. Bila kosong, modul otomatis memakai jalur di sekitar garis hitung.
+
+## Pengaturan
+
+| Pengaturan | Bawaan | Pilihan | Penjelasan |
+| --- | --- | --- | --- |
+| **Objek yang dideteksi** | Deteksi visual otomatis | Kosong, `cardboard_box` | Cara mengenali barang. |
+| **Arah penghitungan** | `both` | `both`, `in_only` | `both`: hitung dua arah. `in_only`: hanya searah panah **MASUK**. |
+| **Sensitivitas deteksi** | 0,55 | 0,1–1 | Makin tinggi, makin peka terhadap barang yang warnanya mirip latar. |
+| **Ukuran minimum barang (% luas frame)** | 1,5 | 0,2–30 | Gerakan yang lebih kecil diabaikan, misalnya getaran sabuk. |
+| **Ukuran maksimum barang (% luas frame)** | 60 | 5–95 | Perubahan yang lebih besar diabaikan, misalnya lampu menyala mendadak. Harus lebih besar dari ukuran minimum. |
+| **Frame konfirmasi minimum** | 3 | 1–15 | Jumlah frame barang harus terlihat sebelum dihitung. |
+| **Jeda hitung ulang di garis (detik)** | 0,8 | 0–10 | Mencegah barang yang berhenti atau bergetar di garis terhitung lebih dari sekali. |
+
+**Sensitivitas deteksi** dan ukuran barang berlaku untuk deteksi visual otomatis.
+
+## Laporan & Statistik
+
+Tab **Laporan & Statistik** di halaman modul menampilkan:
+
+- Hitungan langsung: **Total hari ini** dan shift yang sedang berjalan.
+- **Tren Arus Barang** dan perbandingan **Searah panah** dengan **Arah balik**.
+- **Perbandingan per Shift Kerja** dan **Rincian Harian per Shift**.
+- Saringan kamera, titik pantau, rentang tanggal, dan shift kerja.
+- **Unduh CSV** dan **Unduh PDF**.
+
+Jadwal shift bawaan adalah **Shift 1 (Pagi)** 07.00–15.00, **Shift 2 (Sore)** 15.00–23.00, dan **Shift 3 (Malam)** 23.00–07.00. Pilih **Atur jadwal shift** untuk mengubahnya. Hitungan di luar jadwal masuk ke **Di luar shift**.
+
+## Tips
+
+- Pasang kamera tepat di atas konveyor agar barang tidak saling menutupi.
+- Gunakan latar konveyor yang warnanya berbeda dari barang bila memakai deteksi visual otomatis.
+- Naikkan **Jeda hitung ulang di garis (detik)** bila barang sering tertahan di garis.
+
+## Batasan
+
+- Barang yang menumpuk atau menempel dapat terhitung sebagai satu barang.
+- Deteksi visual otomatis dapat terganggu bayangan, pantulan, atau orang yang lewat di area pantau.
+- Model AI saat ini baru mengenali kardus.
+
+## Lihat juga
+
+- [Cara memasang modul](/modul/cara-memasang-modul)
+- [Penghitung Pengunjung](/modul/penghitung-pengunjung)
+- [Katalog Modul](/modul/katalog-modul)
